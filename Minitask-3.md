@@ -14,7 +14,7 @@ By the end of this minitask, you should be able to:
 # Before you begin
 ❗**For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub**. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
 
-To start with, you will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. 
+To start with, you will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. You might need to reload your VSC window for the folder to show up.
 
 Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
@@ -55,8 +55,15 @@ Now, press `Nav2 Goal`, click whereever you want your robot to go, and then watc
 
 ❓Can you tell what these colours represent?
 
-## Part 2: writing your action client
-Open the `nav_node.py` file 
+## Part 2: Telling the robot where to go in code.
+
+Now in `nav_node.py`, you will implement an action client. This is a node that provides actions that other nodes can call. To be specific, you need to implement three [actions](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html):
+
+- `relative_linear_movement`: should take (x) and move the robot forwards by that much
+- `relative_angular_movement`: should take (θz) and rotate the robot by that much.
+- `absolute_movement`: should take (x,y,θz) and move the robot to those coordinates and that rotation on the map.
+
+Now that we have a map, we want to control the robot using these goal points, rather than using the naive `/cmd_vel` from the last minitasks. Take a look at [this]((https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
 # Task 2: Vision with the OpenCV bridge 
 
