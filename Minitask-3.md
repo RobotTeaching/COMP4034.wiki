@@ -69,15 +69,23 @@ You will need to begin by implementing an action server (like the one found [her
 
 When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the rviz map is running), the robot should head to that point all by itself! 
 
-# Task 2: Vision with the OpenCV bridge **TBC**
+# Task 2: Vision with the OpenCV bridge
 
-In the last minitask, your had your robot perform behaviours based on the Lidar sensor. To enable your robot to react to visual cues, you'll use some simple computer vision with the [OpenCV](https://docs.opencv.org/4.12.0/) library.
+In the last minitask, your had your robot perform behaviours based on the Lidar sensor. To enable your robot to react to visual cues, you'll use some simple computer vision with the [OpenCV](https://docs.opencv.org/4.12.0/) library. You will create a node that subscribes to the camera feed, processes the data, then publishes details about green objects. Similar to before, create another package (Hint: `ros2 pkg create...`) called `eye_package` with a node called `eye_node`. Once you've done this, open `eye_node.py`, this is where you will create this node. 
 
-## Task 1: I love green!
+## Part 1: I love green!
 
-You need to make a node, which enables the robot to find, and go towards green objects. 
+At the bottom of this wiki page, you'll find some code for `eye_node.py`. Paste it into your file, `colcon build`, source, then `ros2 run` it. You should see something like this:
 
-Similar to before, create another package (Hint: `ros2 pkg create...`) called `eye_package` with a node called `eye_node`. 
+![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/camera.png)
+
+Currently, this node and using `cv2.imshow` to display the camera view. We would like to detect green objects. First edit your `eye_node.py` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/). Display your processed image. It should look something like this:
+
+![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/just_green.png)
+
+## Part 2: Tell the world
+
+So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in.
 
 # Putting it together
 
@@ -86,3 +94,42 @@ Similar to before, create another package (Hint: `ros2 pkg create...`) called `e
 Launch files are useful scripts that tell ROS2 to open multiple nodes. In fact, you've already been using some with `ros2 launch`. ??? Your main function in `eye_node` requires the `nav_node` to be running, so instead of using `ros2 run` twice, you will create a single launchfile to do both at the same time.
 
 # On the real robot
+
+# `eye_node.py`
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+import cv2
+
+class ImageSubscriber(Node):
+    def __init__(self):
+        super().__init__('image_subscriber')
+        self.subscription = self.create_subscription(
+            Image,
+            '/camera/image_raw',
+            self.listener_callback,
+            10)
+        self.br = CvBridge()
+    
+    def listener_callback(self, data):
+        self.get_logger().info('Receiving video frame')
+    
+        current_frame = self.br.imgmsg_to_cv2(data, desired_encoding='bgr8')
+        
+        # Do some image processing here...
+        
+        cv2.imshow("camera", current_frame)
+        cv2.waitKey(1)
+
+def main(args=None):
+    rclpy.init(args=args)
+    image_subscriber = ImageSubscriber()
+    rclpy.spin(image_subscriber)
+    image_subscriber.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
