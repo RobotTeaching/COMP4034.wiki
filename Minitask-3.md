@@ -57,15 +57,19 @@ Now, press `Nav2 Goal`, click whereever you want your robot to go, and then watc
 
 ## Part 2: Telling the robot where to go in code.
 
-Now in `nav_node.py`, you will implement an action client. This is a node that provides actions that other nodes can call. To be specific, you need to implement three [actions](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html):
+Now in `nav_node.py`, you will call the nav2 action server to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the (x,y,z) points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
 
-- `relative_linear_movement`: should take (x) and move the robot forwards by that much
-- `relative_angular_movement`: should take (θz) and rotate the robot by that much.
-- `absolute_movement`: should take (x,y,θz) and move the robot to those coordinates and that rotation on the map.
+Now that we have a map, we want to control the robot using goal points, rather than using the naive `/cmd_vel` from the last minitask. Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
-Now that we have a map, we want to control the robot using these goal points, rather than using the naive `/cmd_vel` from the last minitasks. Take a look at [this]((https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
+You will need to begin by implementing an action server (like the one found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), that calls the `navigate_to_pose` action, with the action type `from nav2_msgs.action import NavigateToPose`. 
 
-# Task 2: Vision with the OpenCV bridge 
+❗ HINT #1: `self._action_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')`
+❗ HINT #2: [here](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) is the definition of `NavigateToPose`, you'll have to set `NavigateToPose.goal()` to the right thing. For now, use one of your chosen waypoints as the x,y of the goal.
+
+
+When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the rviz map is running), the robot should head to that point all by itself! 
+
+# Task 2: Vision with the OpenCV bridge **TBC**
 
 In the last minitask, your had your robot perform behaviours based on the Lidar sensor. To enable your robot to react to visual cues, you'll use some simple computer vision with the [OpenCV](https://docs.opencv.org/4.12.0/) library.
 
