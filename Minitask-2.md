@@ -43,7 +43,7 @@ There are three key parts of this message we're interested in:
 
 (Hint: You should have found out that `ranges` is the returned distances for all LIDAR scans. The LIDAR scans 360 degrees, so `ranges` is `[0]` to `[359]`. This hint previously implied there were 365 degrees in a circle, _whoops!_)
 
-IMPORTANT NOTE: Due to changes in hardware and settings, in some machines you may get less than 360 scan values (please check the `length` of your `ranges` array. If you have less than 360 values, you should look at your `angle_increment`, which is the angle increment between two consecutive scan lines, i.e. `angle_increment` x `len(ranges)` should return something close to 2PI. In such a case, you should work out the left/right/front/back directions as necessary using arithmetics.
+**IMPORTANT NOTE**: Due to changes in hardware and settings, in some machines you may get less than 360 scan values (please check the `length` of your `ranges` array. If you have less than 360 values, you should look at your `angle_increment`, which is the angle increment between two consecutive scan lines, i.e. `angle_increment` x `len(ranges)` should return something close to 2PI. In such a case, you should work out the left/right/front/back directions as necessary using arithmetics.
 
 ❓ What LIDAR readings to you get when something is too far away for the robot to detect? 
 
@@ -102,9 +102,9 @@ The most simple way to do this is using a finite state machine (FSM), however th
 ## Quality of Service settings
 QoS (quality of service) settings allow us to specify certain things about the sensors we're using. For the LIDAR, there's a mismatch between what the sensor can offer for its reliability ("best effort"), and what ROS wants in terms of its reliability ("reliable").
 
-You'll need to add some code to change the QoS settings when you create your LIDAR subscriber, so that ROS accepts the LIDAR's best guess at the data. You need to include `from rclpy.qos import QoSProfile` at the top of your code, then add the following to your subscriber:
+You'll need to add some code to change the QoS settings when you create your LIDAR subscriber, so that ROS accepts the LIDAR's best guess at the data. At the top of your script: `from rclpy.qos import qos_profile_sensor_data`, then replace the `10` in your subscriber as follows:
 
-TBC
+`node.create_subscription(LaserScan, 'scan', chatter_callback, qos_profile_sensor_data)`
 
 ## Sim 2 Real gaps
 We've talked about the "sim 2 real" gap in lectures - how, when you develop something in simulation, it doesn't immediately translate to the real world. 
