@@ -12,21 +12,66 @@ By the end of this minitask, you should be able to:
 5. Use OpenCV to do basic colour slicing on an image
 
 # Before you begin
-For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
+❗**For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub**. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
 
 To start with, you will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. 
 
 Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
+
 # Task 1: Using actions for navigation
+
 ## Part 1: making a map
+
+In order for your robot to move autonomously, you must be able to generate a map of the world. To do this, you'll use the SLAM functionality of the [ROS2 Nav2 Stack](https://docs.nav2.org). Our turtlebots have a SLAM tool known as `cartographer`, you'll start by creating a map using teleop. 
+
+❗**Remember to source each of your terminals❗**
+
+To begin, start the **house** TurtleBot simulation using: `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py.` You should see a lovely flat for your robot to explore.
+Then, in another terminal, run: `ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True`. You should see `rviz` open.
+
+❗**When on a real robot, skip `use_sim_time:=True`❗**
+
+
+In the rviz window, feel free to untick the `TF` box, as it can get in the way, then press `Add`, and look for the `RobotModel` display type. Once you've added it, find it in the left window, open up the dropdown, and set the `Description Topic` to `/robot_description`, you should now see your robot in the rviz window. Additionally, you should also see the `LaserScan` from the Lidar sensor (Red points). And a background map, made of 3 different colored pixels.
+
+❓What do the three different map colours represent?
+
+❓Where do you think the origin of this map is?
+
+Now, to make a full map, you will need to drive your robot around. Use the teleoperation node (`ros2 run turtlebot3_teleop teleop_keyboard`) in a new terminal, and move around the house until you have a full map.
+
+Once you are happy with your map, create a folder `maps` in `src`, and then save the map by running `ros2 run nav2_map_server map_saver_cli -f src/maps/my_map`. 
+
+❓Open `my_map.pgm` and `my_map.yaml` that you just generated. What is each file for?
+
+If you are happy with your map, kill all your terminals before proceeding.
+
+## Part 1.5: Testing autonomous navigation
+
+Relaunch the turtlebot house world, then, run the following command to start the turtlebot navigation node: `ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=src/maps/my_map.yaml`. You should see your map in rviz! Then, press the `2D Pose Estimate` button, and click where on the map the robot is. This is *localization*, where we tell the robot where it is on our map. Once you've done this, you should see some colours. Follow the same steps from above to get rid of the TF mess, and have the robot appear.
+
+Now, press `Nav2 Goal`, click whereever you want your robot to go, and then watch your gazebo simulation, the robot should find its own way. Feel free to play around with this.
+
+❓Can you tell what these colours represent?
 
 ## Part 2: writing your action client
 Open the `nav_node.py` file 
 
 # Task 2: Vision with the OpenCV bridge 
-## Task 1: creating a vision node and package 
+
+In the last minitask, your had your robot perform behaviours based on the Lidar sensor. To enable your robot to react to visual cues, you'll use some simple computer vision with the [OpenCV](https://docs.opencv.org/4.12.0/) library.
+
+## Task 1: I love green!
+
+You need to make a node, which enables the robot to find, and go towards green objects. 
+
+Similar to before, create another package (Hint: `ros2 pkg create...`) called `eye_package` with a node called `eye_node`. 
 
 # Putting it together
+
+## Launch files
+
+Launch files are useful scripts that tell ROS2 to open multiple nodes. In fact, you've already been using some with `ros2 launch`. ??? Your main function in `eye_node` requires the `nav_node` to be running, so instead of using `ros2 run` twice, you will create a single launchfile to do both at the same time.
 
 # On the real robot
