@@ -79,13 +79,17 @@ At the bottom of this wiki page, you'll find some code for `eye_node.py`. Paste 
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/camera.png)
 
-Currently, this node and using `cv2.imshow` to display the camera view. We would like to detect green objects. First edit your `eye_node.py` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/). Display your processed image. It should look something like this:
+Currently, this node is using `cv2.imshow` to display the camera view. We would like to detect green objects. First edit your `eye_node.py` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/). Display your processed image. It should look something like this:
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/just_green.png)
 
+Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
+
+[TBC] [TBC]
+
 ## Part 2: Tell the world
 
-So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in.
+So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the (x,y) coordinates of all the green objects it has found. To do this...
 
 # Putting it together
 
