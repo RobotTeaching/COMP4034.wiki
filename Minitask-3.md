@@ -75,13 +75,20 @@ In the last minitask, your had your robot perform behaviours based on the Lidar 
 
 ## Part 1: I love green!
 
+❗ For this part, start by using the `turtlebot3_world.launch` instead of `house`
+
 At the bottom of this wiki page, you'll find some code for `eye_node.py`. Paste it into your file, `colcon build`, source, then `ros2 run` it. You should see something like this:
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/camera.png)
 
+❓ Use teleop to drive the turtlebot around, and see the world from it's perspective.
+
 Currently, this node is using `cv2.imshow` to display the camera view. We would like to detect green objects. First edit your `eye_node.py` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/). Display your processed image. It should look something like this:
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/just_green.png)
+
+❓ How can we make sure that what we've detected is a real green object, and not a small visual artifact?
+❓ Colours are all perfect in simulation. How do you expect this to change on the real robot?
 
 Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
 
