@@ -39,7 +39,7 @@ In the rviz window, feel free to untick the `TF` box, as it can get in the way, 
 
 ❓Where do you think the origin of this map is?
 
-Now, to make a full map, you will need to drive your robot around. Use the teleoperation node (`ros2 run turtlebot3_teleop teleop_keyboard`) in a new terminal, and move around the house until you have a full map.
+Now, to make a full map, you will need to drive your robot around. Use the teleoperation node (`ros2 run turtlebot3_teleop teleop_keyboard`) in a new terminal, and move around the house until you have a full map. *You might want to increase the `Real Time Factor` in Gazebo, or you'll be mapping for a while...*
 
 Once you are happy with your map, create a folder `maps` in `src`, and then save the map by running `ros2 run nav2_map_server map_saver_cli -f src/maps/my_map`. 
 
