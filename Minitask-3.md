@@ -27,7 +27,10 @@ In order for your robot to move autonomously, you must be able to generate a map
 
 ❗**Remember to source each of your terminals❗**
 
-To begin, start the **house** TurtleBot simulation using: `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py.` You should see a lovely flat for your robot to explore.
+To begin, download the `mt3.world` and 'mt3.launch.py' files from this GitHub. You need to put the world file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds` folder, and the launch file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/launch` folder. 
+
+When you've done this, run `colcon build`. Then, `ros2 launch turtlebot3_gazebo mt3.launch.py.` You should see a lovely flat for your robot to explore.
+
 Then, in another terminal, run: `ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True`. You should see `rviz` open.
 
 ❗**When on a real robot, skip `use_sim_time:=True`❗**
@@ -62,6 +65,7 @@ Now that we have a map, we want to control the robot using goal points, rather t
 You will need to begin by implementing an action server (like the one found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), that calls the `navigate_to_pose` action, with the action type `from nav2_msgs.action import NavigateToPose`. 
 
 ❗ HINT #1: `self._action_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')`
+
 ❗ HINT #2: [here](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) is the definition of `NavigateToPose`, you'll have to set `NavigateToPose.goal()` to the right thing. For now, use one of your chosen waypoints as the x,y of the goal.
 
 
@@ -86,6 +90,7 @@ Currently, this node is using `cv2.imshow` to display the camera view. We would 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/just_green.png)
 
 ❓ How can we make sure that what we've detected is a real green object, and not a small visual artifact?
+
 ❓ Colours are all perfect in simulation. How do you expect this to change on the real robot?
 
 Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
