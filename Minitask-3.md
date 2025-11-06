@@ -33,9 +33,6 @@ When you've done this, run `colcon build`. Then, `ros2 launch turtlebot3_gazebo 
 
 Then, in another terminal, run: `ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True`. You should see `rviz` open.
 
-❗**When on a real robot, skip `use_sim_time:=True`❗**
-
-
 In the rviz window, feel free to untick the `TF` box, as it can get in the way, then press `Add`, and look for the `RobotModel` display type. Once you've added it, find it in the left window, open up the dropdown, and set the `Description Topic` to `/robot_description`, you should now see your robot in the rviz window. Additionally, you should also see the `LaserScan` from the Lidar sensor (Red points). And a background map, made of 3 different colored pixels.
 
 ❓What do the three different map colours represent?
@@ -77,11 +74,11 @@ In the last minitask, your had your robot perform behaviours based on the Lidar 
 
 ## Part 1: I love green!
 
-❗ For this part, start by using the `turtlebot3_world.launch` instead of `house`
-
 At the bottom of this wiki page, you'll find some code for `eye_node.py`. Paste it into your file, `colcon build`, source, then `ros2 run` it. You should see something like this:
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/camera.png)
+
+You can use `rqt` to see the robot's camera, by adding a "plugin -> visualisation -> image" view. Select the robot's camera topic from the drop-down. You can also view the robot's camera view in `rviz` by using a similar process. 
 
 ❓ Use teleop to drive the turtlebot around, and see the world from it's perspective.
 
@@ -99,15 +96,47 @@ Now you have a point in the image which you know points to a green object. We wa
 
 ## Part 2: Tell the world
 
-So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the (x,y) coordinates of all the green objects it has found. To do this...
+So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the (x,y) coordinates of all the green objects it has found. To do this, create a publisher inside `eye_node` using the [tutorial available](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node). 
+
+Instead of "String", you will probably want to use the message type "Point" (you can find the structure of that message [here](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html). 
+
+When your `eye_node` identifies a green object and has the `(x, y)` coordinates from the depth camera, it should publish this information using its publisher. 
+
+Now, you need to subscribe to your `eye_node` inside `nav_node`. You can use the tutorial from before to write a basic subscriber, making sure your topic name and message type are correct. In the callback inside `nav_node`, you will need to do _something_ with the point message you receive.
+
+❓ How can you use the navigation functionality with the point you are getting? How will you need to change/adapt the point message type?
 
 # Putting it together
 
 ## Launch files
 
-Launch files are useful scripts that tell ROS2 to open multiple nodes. In fact, you've already been using some with `ros2 launch`. ??? Your main function in `eye_node` requires the `nav_node` to be running, so instead of using `ros2 run` twice, you will create a single launchfile to do both at the same time.
+Launch files are useful scripts that tell ROS2 to open multiple nodes. In fact, you've already been using some with `ros2 launch`, such as when you open a world file in Gazebo. 
+
+Your main function in `eye_node` requires the `nav_node` to be running, so instead of using `ros2 run` twice, you will create a single launchfile to do both at the same time.
+
+Launchfiles are stored in a `launch` folder, which should be inside your `ros2_ws/src/eye_node` folder. You can use `mkdir launch` from the terminal when you're inside that folder to create it. Create the file by running `touch mt3.launch.py` inside the `launch` folder, then run `chmod a+x mt3.launch.py`. 
+
+Open that file. You should use the [launchfile tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Creating-Launch-Files.html) to populate this file with code. 
+
+**Hints:**
+1. In their example they are launching 3 nodes, whereas you will only need to launch 2
+2. The "executable" name is the same as the file/node name
+3. You don't need to perform any remapping - but it's helpful to understand this as you may need it later
+
+Add the line `<exec_depend>ros2launch</exec_depend>` to your `eye_node`'s `package.xml` file, then `cd ~/ros2_ws` and `colcon build`. 
+
+Run the launchfile using the following syntax: `ros2 launch **name_of_package** **name_of_launch_file**`. 
 
 # On the real robot
+## Part 1: make a map
+Before you can run your code on the real robot, you'll need to make a map of the arena and decide on some sensible waypoints. Turn on your robot, place it in the arena (do **not** start mapping before your robot is in the arena), and run: `ros2 launch turtlebot3_cartographer cartographer.launch.py`. You should see `rviz` open. 
+
+❗**When on a real robot, we are removing `use_sim_time:=True` from the cartographer command❗**
+
+Now, run teleop in another terminal and follow the process above to make your map of the arena. Don't forget to save it!
+
+## Part 2: I still love green!
+Your robot will need to detect the real green objects in the arena, but you'll remember that earlier we told you colours are always perfect in simulation and not so in real life. You will need to do some tuning on your colour detection for the objects in the arena before your code will work as expected.
 
 # `eye_node.py`
 ```python
