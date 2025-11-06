@@ -67,6 +67,8 @@ You will need to begin by implementing an action client (like the one found [her
 
 ❗ HINT #2: [here](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) is the definition of `NavigateToPose`, you'll have to set `NavigateToPose.goal()` to the right thing. For now, use one of your chosen waypoints as the x,y of the goal.
 
+❗ The `header` of the above message is important! You must provide the `header.stamp` (current ros time) and `header.frame_id` (take a look at the top of your rviz `Global Options > Fixed Frame`)
+
 
 When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the rviz map is running), the robot should head to that point all by itself! 
 
