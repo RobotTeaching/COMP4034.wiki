@@ -39,19 +39,17 @@ In the rviz window, feel free to untick the `TF` box, as it can get in the way, 
 
 ❓Where do you think the origin of this map is?
 
-Now, to make a full map, you will need to drive your robot around. Use the teleoperation node (`ros2 run turtlebot3_teleop teleop_keyboard`) in a new terminal, and move around the house until you have a full map. *You might want to increase the `Real Time Factor` in Gazebo, or you'll be mapping for a while...*
+Now, to make a full map, you will need to drive your robot around. Use the teleoperation node (`ros2 run turtlebot3_teleop teleop_keyboard`) in a new terminal, and move around the house until you have a full map. *You might want to increase the `Step Size` in Gazebo, or you'll be mapping for a while...*
 
-Once you are happy with your map, create a folder `maps` in `src`, and then save the map by running `ros2 run nav2_map_server map_saver_cli -f src/maps/my_map`. 
+Once you are happy with your map, create a folder `maps` in `src`, and then save the map by running `ros2 run nav2_map_server map_saver_cli -f src/maps/my_map`. **You might need to run this command 2-3 times before it works **
 
-❓Open `my_map.pgm` and `my_map.yaml` that you just generated. What is each file for?
-
-If you are happy with your map, kill all your terminals before proceeding.
+Kill all your terminals before proceeding.
 
 ## Part 1.5: Testing autonomous navigation
 
 Relaunch the turtlebot house world, then, run the following command to start the turtlebot navigation node: `ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=src/maps/my_map.yaml`. You should see your map in rviz! Then, press the `2D Pose Estimate` button, and click where on the map the robot is. This is *localization*, where we tell the robot where it is on our map. Once you've done this, you should see some colours. Follow the same steps from above to get rid of the TF mess, and have the robot appear.
 
-Now, press `Nav2 Goal`, click whereever you want your robot to go, and then watch your gazebo simulation, the robot should find its own way. Feel free to play around with this.
+Now, press `Nav2 Goal`, click where ever you want your robot to go, and then watch your gazebo simulation, the robot should find its own way. Feel free to play around with this.
 
 ❓Can you tell what these colours represent?
 
