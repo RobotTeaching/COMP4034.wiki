@@ -55,11 +55,13 @@ Now, press `Nav2 Goal`, click where ever you want your robot to go, and then wat
 
 ## Part 2: Telling the robot where to go in code.
 
-Now in `nav_node.py`, you will call the nav2 action server to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the (x,y,z) points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
+Now in `nav_node.py`, you will call the nav2 action client to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the (x,y,z) points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
 
 Now that we have a map, we want to control the robot using goal points, rather than using the naive `/cmd_vel` from the last minitask. Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
-You will need to begin by implementing an action server (like the one found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), that calls the `navigate_to_pose` action, with the action type `from nav2_msgs.action import NavigateToPose`. 
+You will need to begin by implementing an action client (like the one found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), that calls the `navigate_to_pose` action, with the action type `from nav2_msgs.action import NavigateToPose`. 
+
+**Note: you only need to implement the action client!**
 
 ❗ HINT #1: `self._action_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')`
 
