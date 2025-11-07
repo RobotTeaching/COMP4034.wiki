@@ -86,7 +86,11 @@ You can use `rqt` to see the robot's camera, by adding a "plugin -> visualisatio
 
 ❓ Use teleop to drive the turtlebot around, and see the world from it's perspective.
 
-Currently, this node is using `cv2.imshow` to display the camera view. We would like to detect green objects. First edit your `eye_node.py` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/). Display your processed image. It should look something like this:
+Currently, this node is using `cv2.imshow` to display the camera view. We would like to detect green objects. You need to edit your `eye_node` to find the [centroid](https://www.geeksforgeeks.org/python/python-opencv-find-center-of-contour/) of green objects by [colour filtering](https://www.geeksforgeeks.org/python/filter-color-with-opencv/):
+
+❗ HINT #1: filter the image first before finding the centroid of the filtered area
+
+Display your processed image. It should look something like this:
 
 ![turtlebot_view](https://github.com/RobotTeaching/COMP4034/blob/main/images/just_green.png)
 
@@ -96,7 +100,7 @@ Currently, this node is using `cv2.imshow` to display the camera view. We would 
 
 Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
 
-[TBC] [TBC]
+**_We are waiting on the technicians to finalise how the depth camera works in simulation. If you get this far, feel free to skip down to "On the real robot" and make your map of the arena, or fine-tune your colour detection._**
 
 ## Part 2: Tell the world
 
