@@ -14,7 +14,9 @@ By the end of this minitask, you should be able to:
 # Before you begin
 ❗**For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub**. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
 
-To start with, you will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. You might need to reload your VSC window for the folder to show up.
+To begin, download the `mt3.world` and 'mt3.launch.py' files from this GitHub. You need to put the world file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds` folder, and the launch file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/launch` folder. 
+
+You will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. You might need to reload your VSC window for the folder to show up.
 
 Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
@@ -27,9 +29,7 @@ In order for your robot to move autonomously, you must be able to generate a map
 
 ❗**Remember to source each of your terminals❗**
 
-To begin, download the `mt3.world` and 'mt3.launch.py' files from this GitHub. You need to put the world file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds` folder, and the launch file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/launch` folder. 
-
-When you've done this, run `colcon build`. Then, `ros2 launch turtlebot3_gazebo mt3.launch.py.` You should see a lovely flat for your robot to explore.
+Make sure you have the world and launch files from the first section, then run `colcon build`. Then, `ros2 launch turtlebot3_gazebo mt3.launch.py.` You should see a lovely flat for your robot to explore.
 
 Then, in another terminal, run: `ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True`. You should see `rviz` open.
 
