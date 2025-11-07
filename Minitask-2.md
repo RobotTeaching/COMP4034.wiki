@@ -115,6 +115,8 @@ There's one very important sim 2 real thing you will need to explore and fix bef
 
 ❓ Which readings in particular might be different between the simulation and real life? 
 
+If you are getting less than 360 LIDAR readings, you will need to figure out how many degrees each scan covers. You'll have one scan per `2pi/len(ranges)` radians. The `LaserScan` message also contains a variable `angle_increment` in its header which tells you how many radians each scan represents. You'll need to check this in every new scan message. 
+
 You can see what the robot is "seeing" using a tool called RViz, which can be launched by using `ros2 launch turtlebot3_bringup rviz2.launch.py`. We'll be using this tool a lot going forwards, since it can show map data, LIDAR data, and camera data all through one interface. Spend some time getting familiar with it when you're testing your code on the real robot. 
 
 # Resources
