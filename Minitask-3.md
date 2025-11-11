@@ -20,6 +20,9 @@ You will need to create the navigation package by running `cd ros2_ws/src` (in v
 
 Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
+## ❗Known issues with mt3.world
+There is an issue affecting some machines trying to run Gazebo with the `mt3.world` file (Gazebo crashing repeatedly, etc). If you run into this issue, instead load the `turtlebot3_house` map and map out the first few rooms - just make sure your mapped area includes at least one green trash-can. You will also need to add a spotlight or two to illuminate the trash can so the colour is clearer.
+
 
 # Task 1: Using actions for navigation
 
