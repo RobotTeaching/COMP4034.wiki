@@ -1,5 +1,5 @@
 # Robot vision and navigation
-The goal of this minitask is to develop a robot behaviour where the robot patrols between three pre-determined locations, searching for a coloured object at each location. If the robot finds the location, it should trigger its second behaviour and beacon towards the object until it gets close. 
+The goal of this minitask is to develop a robot behaviour where the robot patrols between three pre-determined locations, searching for a green object at each location. If the robot finds the location, it should trigger its second behaviour and beacon towards the object until it gets close. 
  
 The deadline for this minitask is 23:59 Monday 17/11/2025. You will need to demo your code on a robot to a lab TA to get full marks.
 
@@ -12,16 +12,25 @@ By the end of this minitask, you should be able to:
 5. Use OpenCV to do basic colour slicing on an image
 
 # Before you begin
-❗**For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub**. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
 
-To begin, download the `mt3.world` and 'mt3.launch.py' files from this GitHub. You need to put the world file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/worlds` folder, and the launch file into `ros2_ws/src/turtlebot3_simulations/turtlebot3_gazebo/launch` folder. 
+This minitask requires us to set up our Gazebo environment to make things a bit easier for us. Open up the TurtleBot3 House environment in Gazebo using `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py`.
 
-You will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. You might need to reload your VSC window for the folder to show up.
+First, we need to make sure our robot can "see" the green trash can in the house as green. It's very dark in the house, so we'll need to add a light! 
+1. Run `rqt` in a new terminal, add an image view (Plugins -> Visualisation -> Image View), and select the `/camera/image_raw` topic from the drop-down. 
+2. In Gazebo, position your robot so it is in front of the green trash can (see image below)
+3. Add a spot-light from the Gazebo toolbar (circled in red in the image)
 
-Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
+![Robot in front of trash can, no light](https://github.com/RobotTeaching/COMP4034/blob/main/images/rqt1.png)
 
-## ❗Known issues with mt3.world
-There is an issue affecting some machines trying to run Gazebo with the `mt3.world` file (Gazebo crashing repeatedly, etc). If you run into this issue, instead load the `turtlebot3_house` map and map out the first few rooms - just make sure your mapped area includes at least one green trash-can. You will also need to add a spotlight or two to illuminate the trash can so the colour is clearer.
+You can position the light much like you can move your robot around, including changing its orientation. Play about with it until you're happy your robot can "see" that the trash can is green (you can always add another light, if you can't get it right with just one).
+
+![Robot can see the green colour in the trash can](https://github.com/RobotTeaching/COMP4034/blob/main/images/rqt2.png)
+
+Finally, you can move your robot to its start position - use the image below for an approximate location. Task 1 has you making a map, and for speed do not drive your robot past where the red line is shown in the image below (we won't be using that half of the map for this task). 
+
+![MT3 starting position in Gazebo](https://github.com/RobotTeaching/COMP4034/blob/main/images/mt3%20start.png)
+
+**You may have noticed my Gazebo textures look kind of strange!** This is a fairly common rendering bug in Gazebo, likely caused by a conflict with the graphics card driver in my machine. If this happens to you, you can use `rqt` to check if the robot's camera is able to see the textures correctly. In my case, it can! So we can ignore the textures in Gazebo being wrong since it's just a visual glitch and won't affect the running of the robot.
 
 
 # Task 1: Using actions for navigation
@@ -57,6 +66,12 @@ Now, press `Nav2 Goal`, click where ever you want your robot to go, and then wat
 ❓Can you tell what these colours represent?
 
 ## Part 2: Telling the robot where to go in code.
+
+❗**For this minitask, you will be creating your own packages rather than pulling skeleton code from this GitHub**. You will structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
+
+You will need to create the navigation package by running `cd ros2_ws/src` (in vscode, after you've started Docker!) and then `ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package`. You might need to reload your VSC window for the folder to show up.
+
+Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
 Now in `nav_node.py`, you will call the nav2 action client to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the (x,y,z) points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
 
