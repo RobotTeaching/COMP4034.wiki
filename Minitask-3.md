@@ -118,9 +118,16 @@ Display your processed image. It should look something like this:
 
 Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
 
-**_We are waiting on the technicians to finalise how the depth camera works in simulation. If you get this far, feel free to skip down to "On the real robot" and make your map of the arena, or fine-tune your colour detection._**
+## Part 2: How far is that?
+The robots are equipped with a depth camera, which shows both the RGB image available on `/camera/image_raw` and depth information on `/camera_depth/depth/image_raw`. The cameras use stereoscopic vision to determine depth (if you look at the camera module, you'll see it has several lenses) as well as IR technology. 
 
-## Part 2: Tell the world
+❓ What's the operating range for the depth camera? You'll need to take a look at the [technical specification](https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/specifications.html).
+
+❓ Find out the message type of `/depth/image_raw` - which part relates to the depth information?
+
+Create a new subscriber in your `eyes_node` to get the depth camera image. 
+
+## Part 3: Tell the world
 
 So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the (x,y) coordinates of all the green objects it has found. To do this, create a publisher inside `eye_node` using the [tutorial available](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node). 
 
