@@ -160,7 +160,13 @@ Open that file. You should use the [launchfile tutorial](https://docs.ros.org/en
 2. The "executable" name is the same as the file/node name
 3. You don't need to perform any remapping - but it's helpful to understand this as you may need it later
 
-Add the line `<exec_depend>ros2launch</exec_depend>` to your `eye_node`'s `package.xml` file, then `cd ~/ros2_ws` and `colcon build`. 
+Add the line `<exec_depend>ros2launch</exec_depend>` to your `eye_node`'s `package.xml` file. Edit your `setup.py` file to include the lines: 
+* `import os`
+* `from glob import glob`
+
+Change the `data_files` variable in `setup.py` to include `(os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py'))` (this [Stack Overflow](https://stackoverflow.com/questions/79109423/ros2-launch-error-when-installing-my-package) may help make this clearer). This tells ROS2 where to look for your launch files. 
+
+Now, `cd ~/ros2_ws` and `colcon build`, `source install/setup.bash`. 
 
 Run the launchfile using the following syntax: `ros2 launch **name_of_package** **name_of_launch_file**`. 
 
