@@ -37,6 +37,12 @@ Finally, you can move your robot to its start position - use the image below for
 
 ## Part 1: making a map
 
+### IMPORTANT UPDATES
+
+We have now added maps to the repository [here](https://github.com/RobotTeaching/COMP4034/tree/main/maps), since making your own map might take a very long time. **you still need to read the next section to understand what it represents, how it's made, and how to use it!**
+
+### continued
+
 In order for your robot to move autonomously, you must be able to generate a map of the world. To do this, you'll use the SLAM functionality of the [ROS2 Nav2 Stack](https://docs.nav2.org). Our turtlebots have a SLAM tool known as `cartographer`, you'll start by creating a map using teleop. 
 
 ❗**Remember to source each of your terminals❗**
