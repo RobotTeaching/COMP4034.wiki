@@ -129,7 +129,7 @@ Create a new subscriber in your `eyes_node` to get the depth camera image.
 
 ## Part 3: Tell the world
 
-So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the (x,y) coordinates of all the green objects it has found. To do this, create a publisher inside `eye_node` using the [tutorial available](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node). 
+So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the `(x, y)` coordinates of all the green objects it has found. To do this, create a publisher inside `eye_node` using the [tutorial available](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node). 
 
 Instead of "String", you will probably want to use the message type "Point" (you can find the structure of that message [here](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html). 
 
