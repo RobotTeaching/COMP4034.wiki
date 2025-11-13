@@ -16,7 +16,7 @@ By the end of this minitask, you should be able to:
 This minitask requires us to set up our Gazebo environment to make things a bit easier for us. Open up the TurtleBot3 House environment in Gazebo using `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py`.
 
 First, we need to make sure our robot can "see" the green trash can in the house as green. It's very dark in the house, so we'll need to add a light! 
-1. Run `rqt` in a new terminal, add an image view (Plugins -> Visualisation -> Image View), and select the `/camera/image_raw` topic from the drop-down. 
+1. Run `rqt` in a new terminal, add an image view (Plugins -> Visualisation -> Image View), and select the `/camera_depth/image_raw` topic from the drop-down. 
 2. In Gazebo, position your robot so it is in front of the green trash can (see image below)
 3. Add a spot-light from the Gazebo toolbar (circled in red in the image)
 
@@ -73,7 +73,7 @@ You will need to create the navigation package by running `cd ros2_ws/src` (in v
 
 Take a look at the package structure that has been created. You will need to edit the `package.xml` and the `setup.py` files to include descriptions of the node, your names, and a few other details. You can use this page on [ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
 
-Now in `nav_node.py`, you will call the nav2 action client to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the (x,y,z) points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
+Now in `nav_node.py`, you will call the nav2 action client to follow some waypoints. In your rviz window (which should still have your map) clock the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the `(x, y, z)` points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
 
 Now that we have a map, we want to control the robot using goal points, rather than using the naive `/cmd_vel` from the last minitask. Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
