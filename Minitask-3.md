@@ -119,7 +119,7 @@ Display your processed image. It should look something like this:
 Now you have a point in the image which you know points to a green object. We want your robot to go towards the green objects *(robots love the colour green)* therefore we need a way to pinpoint *where* this object is, so we can then use our `nav_node` to take us there. Conveniently, our robots are equipped with calibrated depth cameras, which we can use to determine where a given pixel is in 3D space!
 
 ## Part 2: How far is that?
-The robots are equipped with a depth camera, which shows both the RGB image available on `/camera/image_raw` and depth information on `/camera_depth/depth/image_raw`. The cameras use stereoscopic vision to determine depth (if you look at the camera module, you'll see it has several lenses) as well as IR technology. 
+The robots are equipped with a depth camera, which shows both the RGB image available on `/camera_depth/image_raw` and depth information on `/camera_depth/depth/image_raw`. The cameras use stereoscopic vision to determine depth (if you look at the camera module, you'll see it has several lenses) as well as IR technology. 
 
 ❓ What's the operating range for the depth camera? You'll need to take a look at the [technical specification](https://www.intel.com/content/www/us/en/products/sku/190004/intel-realsense-depth-camera-d435i/specifications.html).
 
