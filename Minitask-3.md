@@ -125,11 +125,15 @@ The robots are equipped with a depth camera, which shows both the RGB image avai
 
 ❓ Find out the message type of `/depth/image_raw` - which part relates to the depth information?
 
-Create a new subscriber in your `eyes_node` to get the depth camera image. 
+Firstly, you'll need your quaternion to Euler angle method from previous minitasks. Find it and copy it over into your `eye_node`. 
+
+Create a new subscriber in your `eyes_node` to get the depth camera image. **TBC by Adrian**
 
 ## Part 3: Tell the world
 
 So far you have only subscribed to messages, however, to use our processing above, we need to publish to a topic, so `nav_node` can listen in. Your `eye_node` should publish the `(x, y)` coordinates of all the green objects it has found. To do this, create a publisher inside `eye_node` using the [tutorial available](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node). 
+
+❓ Why do you only need to worry about publishing the `(x, y)` of the object? What can you do about the `z` component?
 
 Instead of "String", you will probably want to use the message type "Point" (you can find the structure of that message [here](https://docs.ros2.org/latest/api/geometry_msgs/msg/Point.html). 
 
