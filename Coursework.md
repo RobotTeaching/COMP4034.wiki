@@ -1,0 +1,51 @@
+# Coursework task
+
+Your robot is going to do a treasure hunt! Your robot will explore a known area to find objects and report on their location. The maximum running time for your robot will be 5 minutes, and the robot’s performance will be graded based on its behaviour during those 5 minutes. 
+
+Your robot should, at minimum:
+* Explore the area 
+* Find the specified objects 
+* Avoid the specified areas 
+* Behave safely and sensibly 
+
+You will be required to demonstrate your solution in simulation. You may also demonstrate your solution on the real robot for bonus marks (more information in the "Extra information" section). 
+
+The map and objects for the simulation will be released shortly. You can assume the same arena layout as it is currently for the real robot element, and we are 3D printing some objects for your robot to find (these will also be available shortly). 
+
+# Deadlines
+
+**The due date for the code component is Monday 1st December 2025.** You will need to submit your code to your team’s GitLab repository; you should submit a buildable ROS2 package or packages. You will also need to submit a video of your robot running in simulation (for moderation purposes) to GitLab. Code will be marked on style (both Python and ROS conventions) and quality.
+
+**Demonstrations will be scheduled between the 1st and the 12th of December.** If you wish to participate for the bonus marks, you will HAVE to run your robot in the real world – and we will only accept a bonus mark submission if your robot is ready to demonstrate on the day (e.g. no more tuning time!). We will record your time to find all the objects in the scene. Marks will be allocated based on performance, i.e., 10 bonus marks are awarded to the fastest 10% of robots, 9 bonus marks are awarded to the next fastest 10% of robots, down to the slowest 10% receiving 1 bonus mark. 
+
+**The report component is due on 8th January 2026.** You will need to upload your report to Moodle via the submission link in the “Assessment” section. The report should detail your role in the team, what you worked on, and a reflection of your performance. It should, at minimum, answer the following questions:
+* What was your role on the team?
+* What were your individual contributions?
+* How did you manage the teamwork element?
+* How do you think you performed as a team-mate? 
+* Are you happy with your robot’s performance? 
+* Is there anything you’d do differently?
+
+**Your report should also include a peer review at the end.** You should include:
+* Your team-mate's name(s) 
+* A score from 0 – 5, reflecting their performance as a team-mate 
+
+# Extra information 
+
+The coursework is marked out of 100, and is worth 97% of the module. We will then add the marks you got for the minitasks (worth up to 3%) for your final grade. 
+
+There are 10 bonus marks available for the performance of your solution on the real robot, however the module remains capped at 100%.
+
+There are three components to this coursework:
+*System demonstration, either in simulation or on the robot, as a team (40%)
+* Code submission (as a team, but you will receive individual marks for your contribution: 20%)
+* Individual report (40%)
+
+You MUST attend your demonstration in person. Failure to do so will result in a failure for the demonstration component. If you cannot make your demonstration for any reason (e.g., sickness) then you must let the module convenors know as soon as possible, so a new time can be arranged. 
+
+## Marking 
+We are asked every year “how do I get a pass/a First/any other grade” because our marking criteria is intentionally vague. The mark scheme allows us to grade students based on their contribution and creativity, and their willingness to implement and explore functionality beyond what is taught in the minitasks. 
+
+Combining the minitasks to create a robot strategy for the treasure hunt will likely get you a pass mark. Accessing grades higher than the pass mark will require you to implement functionality beyond what is in the minitasks. This could be by making small improvements in every area, or making substantial improvement in one area. For example, you may choose to focus on creating your own map and designing a comprehensive exploration strategy without using the ROS2 Navigation Stack as your one “big improvement”; or you may make some fine-tuning changes to the costmap, colour detection, and exploration for a collection of “smaller” improvements in many areas. 
+
+If you have any concerns about what may or may not be a viable solution for the coursework, please let us know – however, we cannot give you pre-marks. E.g. we cannot say “If you implement Frontiers you will definitely get over 70” because we mark the whole solution together, as well as your improvements. 
