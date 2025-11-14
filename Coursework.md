@@ -49,3 +49,8 @@ We are asked every year “how do I get a pass/a First/any other grade” becaus
 Combining the minitasks to create a robot strategy for the treasure hunt will likely get you a pass mark. Accessing grades higher than the pass mark will require you to implement functionality beyond what is in the minitasks. This could be by making small improvements in every area, or making substantial improvement in one area. For example, you may choose to focus on creating your own map and designing a comprehensive exploration strategy without using the ROS2 Navigation Stack as your one “big improvement”; or you may make some fine-tuning changes to the costmap, colour detection, and exploration for a collection of “smaller” improvements in many areas. 
 
 If you have any concerns about what may or may not be a viable solution for the coursework, please let us know – however, we cannot give you pre-marks. E.g. we cannot say “If you implement Frontiers you will definitely get over 70” because we mark the whole solution together, as well as your improvements. 
+
+## Generative AI policy
+We recognise that AI coding tools are becoming more prevalent. You have permission to use generative AI tools as a **resource**, in the same way you might use a resource like StackOverflow. 
+
+You **should not** copy and paste large chunks of code from any AI tool, this constitutes false authorship and is an **academic offence**. If you cannot answer questions in your code demonstration about the code you have submitted, or use an excuse like "I got this from ChatGPT, I don't understand it" then you **will receive a mark of zero**. 
