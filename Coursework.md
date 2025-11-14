@@ -37,7 +37,7 @@ The coursework is marked out of 100, and is worth 97% of the module. We will the
 There are 10 bonus marks available for the performance of your solution on the real robot, however the module remains capped at 100%.
 
 There are three components to this coursework:
-*System demonstration, either in simulation or on the robot, as a team (40%)
+* System demonstration, either in simulation or on the robot, as a team (40%)
 * Code submission (as a team, but you will receive individual marks for your contribution: 20%)
 * Individual report (40%)
 
