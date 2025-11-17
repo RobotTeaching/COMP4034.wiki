@@ -22,6 +22,7 @@ The map and objects for the simulation will be released shortly. You can assume 
 * What was your role on the team?
 * How does your robot's system work overall?
 * What were your individual contributions and how did you implement them?
+* How did you test, tune, evaluate, and integrate your parts of the solution?
 * How did you manage the teamwork element?
 * Are you happy with your robot’s performance, or is there anything you’d do differently?
 
