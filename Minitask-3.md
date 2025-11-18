@@ -131,7 +131,7 @@ The robots are equipped with a depth camera, which shows both the RGB image avai
 
 ❓ Find out the message type of `/depth/image_raw` - which part relates to the depth information?
 
-We need to convert the pixel in the image that corresponds to the centroid of the green object to an `(x, y, z)` coordinate in the robot's world. This is technically beyond the scope of the module, but you can read more into it if you like. The `eyes_node` code below includes methods to do this for you. You can verify that it works by using the `turtlebot3_world` file to put your robot in front of a green object and get the centroid, then use RViz to estimate if the object is where the code says it's going to be. 
+We need to convert the pixel in the image that corresponds to the centroid of the green object to an `(x, y, z)` coordinate in the robot's world. This is technically beyond the scope of the module, but you can read more into it if you like. The `eyes_node` code below includes methods to do this for you. You can verify that it works by using the `turtlebot3_world` file to put your robot in front of a green object and get the centroid, then use RViz to estimate if the object is where the code says it's going to be. **Read the code carefully, especially the comments! You will need to add your code from above in a certain place...**
 
 ## Part 3: Tell the world
 
@@ -308,6 +308,8 @@ class ImageSubscriber(Node):
         hsv = cv2.cvtColor(current_frame, cv2.COLOR_BGR2HSV)
 
         # Do some vision processing here to get the centroids of any green objects
+        # `centroids` should contain a list pixel points (x,y) for each green centroid
+        # `depths' should contain a list of the corresponding depth at those pixel points
         
         
         if self.ins is None:
