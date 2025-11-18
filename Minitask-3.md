@@ -273,7 +273,7 @@ class ImageSubscriber(Node):
     
     def tf_from_cam_to_map(self):
         from_frame = 'camera_rgb_optical_frame'
-        to_frame = 'odom'
+        to_frame = 'map'
         
         now = rclpy.time.Time()
         while True:
