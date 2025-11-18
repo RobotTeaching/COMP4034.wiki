@@ -47,7 +47,7 @@ In order for your robot to move autonomously, you must be able to generate a map
 
 ❗**Remember to source each of your terminals❗**
 
-Make sure you have the world and launch files from the first section, then run `colcon build`. Then, `ros2 launch turtlebot3_gazebo mt3.launch.py.` You should see a lovely flat for your robot to explore.
+Run `colcon build`. Then, `ros2 launch turtlebot3_gazebo house.launch.py.` You should see a lovely flat for your robot to explore.
 
 Then, in another terminal, run: `ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=True`. You should see `rviz` open.
 
