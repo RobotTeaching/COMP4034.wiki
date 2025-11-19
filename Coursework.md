@@ -88,3 +88,4 @@ The final report is individual and is worth 40 marks. You will be provided an op
 * An explanation of the team management strategy and team-working plan, including how you integrated your solution together - 10 marks
 * Providing a reflection on the project, including how you worked as a team-mate, if you would do anything differently, and potential future improvements - 10 marks
 * Sensible and consistent formatting, clear diagrams, references where appropriate - 5 marks
+* You should also provide a peer review for your team-mates, from 0 to 5, at the end of your report
