@@ -54,3 +54,37 @@ If you have any concerns about what may or may not be a viable solution for the 
 We recognise that AI coding tools are becoming more prevalent. You have permission to use generative AI tools as a **resource**, in the same way you might use a resource like StackOverflow. 
 
 You **should not** copy and paste large chunks of code from any AI tool, this constitutes false authorship and is an **academic offence**. If you cannot answer questions in your code demonstration about the code you have submitted, or use an excuse like "I got this from ChatGPT, I don't understand it" then you **will receive a mark of zero**. 
+
+It is **not acceptable to use any AI tool to write your report**. Your report must be entirely in your own words. We will not penalise minor spelling and grammar mistakes. 
+
+# Marks breakdown
+Code is marked individually and is worth 20 marks. You get 5 marks each for:
+* Following Python coding conventions
+* Following ROS2 coding and package conventions
+* Documentation (e.g. readme) and commenting
+* Submitting a buildable ROS2 package(s)
+
+The demonstration/viva is marked as a team, and is worth 40 marks. We will mark your robot's exploration (worth 10 marks), vision (worth 10 marks), and the overall solution integrity (worth 20 marks). 
+
+Exploration includes, but is not limited to:
+* How complex or simple is the robot's exploration strategy
+* Can the robot maximise areas explored, and/or prioritise exploring new areas
+* Does the robot mark potential areas of interest to visit, and can it avoid given areas
+
+Vision includes, but is not limited to:
+* The accuracy of the robot's vision system in detecting and reporting objects
+* Can the robot avoid areas it shouldn't go into 
+* The complexity of the vision strategy 
+
+Solution integrity covers how well the system works as a whole, and includes (but is not limited to): 
+* Does the robot use a sensible behaviour structure?
+* Can the robot find and report all objects
+* Does the robot fail safely, and how are errors handledd
+* How well are ROS2 tools used and integrated
+* Does the robot find the objects in a timely manner
+
+The final report is individual and is worth 40 marks. You will be provided an optional template to use. You are graded on:
+* Communicating an overview of the whole system and detailing the parts you worked on (including testing, tuning, and integration) - 15 marks
+* An explanation of the team management strategy and team-working plan, including how you integrated your solution together - 10 marks
+* Providing a reflection on the project, including how you worked as a team-mate, if you would do anything differently, and potential future improvements - 10 marks
+* Sensible and consistent formatting, clear diagrams, references where appropriate - 5 marks
