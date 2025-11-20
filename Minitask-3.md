@@ -176,7 +176,8 @@ Run the launchfile using the following syntax: `ros2 launch **name_of_package** 
 
 # On the real robot
 ## Part 1: make a map
-Before you can run your code on the real robot, you'll need to make a map of the arena and decide on some sensible waypoints. Turn on your robot, place it in the arena (do **not** start mapping before your robot is in the arena), and run: `ros2 launch turtlebot3_cartographer cartographer.launch.py`. You should see `rviz` open. 
+Before you can run your code on the real robot, you'll need to <del>make a map of the arena</del> use the arena map [here](https://github.com/RobotTeaching/COMP4034/tree/main/maps) and decide on some sensible waypoints to traverse the map.
+ Turn on your robot, place it in the arena (do **not** start mapping before your robot is in the arena), and run: `ros2 launch turtlebot3_cartographer cartographer.launch.py`. You should see `rviz` open. 
 
 ❗**When on a real robot, we are removing `use_sim_time:=True` from the cartographer command❗**
 
@@ -353,4 +354,3 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()
-```
