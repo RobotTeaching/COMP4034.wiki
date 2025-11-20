@@ -276,12 +276,12 @@ class ImageSubscriber(Node):
         to_frame = 'map'
         
         now = rclpy.time.Time()
-        while True:
-            try:
-                tf = self.tf_buffer.lookup_transform(to_frame, from_frame, now, timeout=rclpy.duration.Duration(seconds=1.0))
-                return tf
-            except:
-                pass
+        
+        try:
+            tf = self.tf_buffer.lookup_transform(to_frame, from_frame, now, timeout=rclpy.duration.Duration(seconds=1.0))
+            return tf
+        except:
+            return None
         
     def image_callback(self, data):
         #self.get_logger().info('Receiving video frame')
@@ -336,6 +336,7 @@ class ImageSubscriber(Node):
         point.point.z = points_3d[0][2]
 
         tf = self.tf_from_cam_to_map()
+        if tf == None: return #Exit function if tf failed.
         point_world = do_transform_point(point, tf)
         
         print(point_world.point.x, point_world.point.y)
