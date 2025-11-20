@@ -330,7 +330,7 @@ class ImageSubscriber(Node):
         points_3d = [rs.rs2_deproject_pixel_to_point(_intrinsics, centroids[x], depths[x]) for x in range(len(centroids))]
         
         point = PointStamped()
-        point.header.frame_id = 'camera_rgb_frame'
+        point.header.frame_id = 'map'
         point.point.x = points_3d[0][0]
         point.point.y = points_3d[0][1]
         point.point.z = points_3d[0][2]
