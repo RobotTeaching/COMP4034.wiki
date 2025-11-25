@@ -54,7 +54,7 @@ Success in locating an item is defined as:
 2. Announcing that the robot has found an object via a [Visualization Marker](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) on RViz. The marker should roughly be at the estimated object location and clearly state the type of the object (could be a green or a red marker). If you cannot publish a Marker, fall back to command line output for this element.
 
 The robot should also:
-* Localise correctly within the map (you are allowed to provide an initial pose)
+* Localise correctly within the map _(you are allowed to provide an initial pose using rviz, but all other navigation (such as waypoints) should come from your code)_
 * Explore the map efficiently to maximise the area searched in minimal time
 * Avoid crashing into the walls or any other obstacles in the scene
 * Mark the location of found obstacles on the map
