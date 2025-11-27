@@ -1,3 +1,12 @@
+### ** Important: map files available **
+Download from this GitHub:
+* `comp4034_training.world`
+* `cwk_world.launch.py`
+* `cwk_map.pgm`
+* `cwk_map.yaml`
+
+Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
+
 Your robot is going on a treasure hunt: it should explore a known environment, detect predefined objects using its camera, and report their locations. Your robot will have a maximum running time of 5 minutes. Its performance will be assessed based on its behaviour during this time.
 As part of this task, you must submit an implementation (as groupwork) and a report (individual); and do a demo, where you will be asked individual questions.
 
