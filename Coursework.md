@@ -8,7 +8,7 @@ There are **four** separate elements being assessed, each with a different deadl
 1. Your team's ROS2 package. You will need to submit a buildable ROS2 package (or packages) to your team’s GitLab repository.
 2. A video of your robot running in simulation should also be added to your GitLab along with your readme. This will be used for moderation purposes. 
 3. Your team's simulator demo. You will **both need to attend the demo**, or you may fail for the demonstration or the entire coursework component. Demonstration slots are 30 minutes - up to 10 minutes for your team to set up, and rest for demonstration and questions. Only the behaviour demonstrated within the 5 minutes of your allocated demo time will be assessed. In other words, you should find as many objects as possible within 5 minutes. If you cannot make your demonstration for any reason (e.g., sickness) then you must let the module convenors (and your team-mate!) know as soon as possible and submit an EC.  
-4. An **individual** report. Each team member must submit an individual technical report that covers: 
+4. An **individual** report. Each team member must submit an individual technical report (max 5 pages) that covers: 
    * The overall logic and structure of the program.
    * Your individual responsibilities and contributions.
    * How you implemented your components and integrated them into the overall solution.
@@ -51,7 +51,7 @@ There may be multiples of each object in the scene and in this case, you should 
 
 Success in locating an item is defined as: 
 1. Stopping at a safe distance from the object (you should be able to change this distance during the demo if asked), with a clear line of sight between robot and object.
-2. Announcing that the robot has found an object via a [Visualization Marker](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) on RViz. The marker should roughly be at the estimated object location and clearly state the type of the object (could be a green or a red marker). If you cannot publish a Marker, fall back to command line output for this element.
+2. Announcing that the robot has found an object via a [Visualization Marker](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) on RViz. The marker should roughly be at the estimated object location and clearly state the type of the object (could be a green or a red marker). If you cannot publish a Marker, fall back to command line output (object type and coordinates) for this element.
 
 The robot should also:
 * Localise correctly within the map _(you are allowed to provide an initial pose using rviz, but all other navigation (such as waypoints) should come from your code)_
@@ -59,7 +59,7 @@ The robot should also:
 * Avoid crashing into the walls or any other obstacles in the scene
 * Mark the location of found obstacles on the map
 
-We wil place some [beer cans](https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png) in the scene to make the task more challenging. These are also available in your model files, and are named `Beer` in the `Insert` tab of Gazebo. Your robot should not hit these or any other obstacle in the scene and you will be penalised in case of collisions.: 
+We wil place some [beer cans](https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png) in the scene to make the task more challenging. These are also available in your model files, and are named `Beer` in the `Insert` tab of Gazebo. Your robot should not hit these or any other obstacle in the scene and you will be penalised in case of collisions: 
 
 <img src="https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png" height="200" title="Some beer cans" alt="Some beer cans"/>
 
