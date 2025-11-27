@@ -7,8 +7,10 @@ Download from this GitHub:
 
 Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
 
+## COURSEWORK
+
 Your robot is going on a treasure hunt: it should explore a known environment, detect predefined objects using its camera, and report their locations. Your robot will have a maximum running time of 5 minutes. Its performance will be assessed based on its behaviour during this time.
-As part of this task, you must submit an implementation (as groupwork) and a report (individual); and do a demo, where you will be asked individual questions.
+As part of this task, you must submit an implementation (as groupwork) and a report (individual); and do a demo, where you will be asked individual questions. See details after the submission information. 
 
 ## IMPORTANT SUBMISSION INFORMATION
 
@@ -42,7 +44,7 @@ Please start working on the "house" environment, for which you have already buil
 1. Navigate to this newly created folder `cd ~/.gazebo/models` and clone the repository:
 `git clone https://github.com/osrf/gazebo_models.git`
 1. The files are saved in a folder named `gazebo_models`. Make sure everything in this directory is moved directly to `~/.gazebo/models`.
-You can do this by: `cd ~/.gazebo/models` then `mv gazebo_models/*`.
+You can do this by: `cd ~/.gazebo/models` then `mv gazebo_models/* .`
 
 Please note the models folder should now have the models in separate folders, e.g. your fire hydrant or beer cans.
 
