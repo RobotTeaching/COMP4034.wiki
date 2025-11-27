@@ -1,9 +1,9 @@
 ## Important: map files available
 Download from this GitHub:
-* `comp4034_training.world`
-* `cwk_world.launch.py`
-* `cwk_map.pgm`
-* `cwk_map.yaml`
+* [comp4034_training.world](../../blob/main/comp4034_training.world)
+* [cwk_world.launch.py](../../blob/main/cwk_world.launch.py)
+* [cwk_map.pgm](../../blob/main/cwk_map.pgm)
+* [cwk_map.yaml](../../blob/main/cwk_map.yaml)
 
 Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
 
