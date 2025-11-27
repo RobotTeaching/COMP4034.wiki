@@ -1,4 +1,4 @@
-### ** Important: map files available **
+## Important: map files available
 Download from this GitHub:
 * `comp4034_training.world`
 * `cwk_world.launch.py`
