@@ -1,4 +1,4 @@
-## Important: map files available
+# Important: map files available
 Download from this GitHub:
 * [comp4034_training.world](../../blob/main/comp4034_training.world)
 * [cwk_world.launch.py](../../blob/main/cwk_world.launch.py)
@@ -7,12 +7,8 @@ Download from this GitHub:
 
 Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
 
-## COURSEWORK
 
-Your robot is going on a treasure hunt: it should explore a known environment, detect predefined objects using its camera, and report their locations. Your robot will have a maximum running time of 5 minutes. Its performance will be assessed based on its behaviour during this time.
-As part of this task, you must submit an implementation (as groupwork) and a report (individual); and do a demo, where you will be asked individual questions. See details after the submission information. 
-
-## IMPORTANT SUBMISSION INFORMATION
+# IMPORTANT SUBMISSION INFORMATION
 
 There are **four** separate elements being assessed, each with a different deadline. Please see bottom of page and Moodle for deadlines.
 
@@ -29,36 +25,26 @@ There are **four** separate elements being assessed, each with a different deadl
    * Peer review 
 5. An **optional** robot demo. You will be given the opportunity to compete for extra 10 marks by demonstrating your solution in the real-world. We will only accept a bonus mark submission if your robot is ready to demonstrate on the day, which means you will need to show a decent solution before the robot demo. The real-world arena will share similarities with the Gazebo world (a green rubbish bin, a red fire hydrant) so your code should mostly be reusable. 
 
-## Key deadlines
+# Key deadlines
 1. Code -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
 1. Video -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
 1. Demos -- to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
 1. Report -- Tuesday 23rd December 2025 (23:59 GMT) -- Moodle
 1. Optional robot demo - to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
 
-## Setup
+# COURSEWORK TASK
 
-Please start working on the "house" environment, for which you have already built a map. You will need to manually add some object to your environment: 
+Your robot is going on a treasure hunt: it should explore a known environment, detect predefined objects using its camera, and report their locations. Your robot will have a maximum running time of 5 minutes. Its performance will be assessed based on its behaviour during this time.
+As part of this task, you must submit an implementation (as groupwork) and a report (individual); and do a demo, where you will be asked individual questions. See details after the submission information. 
 
-1. You should have a `~/.gazebo/models` folder in your docker. If the models folder doesn't exist, just create this.
-1. Navigate to this newly created folder `cd ~/.gazebo/models` and clone the repository:
-`git clone https://github.com/osrf/gazebo_models.git`
-1. The files are saved in a folder named `gazebo_models`. Make sure everything in this directory is moved directly to `~/.gazebo/models`.
-You can do this by: `cd ~/.gazebo/models` then `mv gazebo_models/* .`
+Please download the coursework world and map files from this GitHub. Your robot will need to find [fire hydrants](https://github.com/RobotTeaching/COMP4034/wiki/images/fireHydrant.png) and [FIRST 2015 trash cans](https://github.com/RobotTeaching/COMP4034/wiki/images/greenBin.png):
 
-Please note the models folder should now have the models in separate folders, e.g. your fire hydrant or beer cans.
+![Red fire hydrants](https://github.com/RobotTeaching/COMP4034/wiki/images/fireHydrant.png)
+![Green trash cans](https://github.com/RobotTeaching/COMP4034/wiki/images/greenBin.png)
 
-Please add a few [fire hydrants](https://github.com/RobotTeaching/COMP4034/wiki/images/fireHydrant.png) in your Gazebo scene by navigating in the `Insert` tab on the left panel. These will be your red objects. 
-Also add a few rubbish bins, these are named [FIRST 2015 trash can](https://github.com/RobotTeaching/COMP4034/wiki/images/greenBin.png). These will be your green objects.  
+The final demonstration arena will be the same as the training arena in terms of structure and complexity (same floor plan of the environment), but the positions of the objects will vary to assess the generality of your approach. We will also put some obstacles which are not on the static map to test your collision avoidance features.
 
-The house environment is your initial playground. We will send you a final world file and a map this week as your training arena. The final demonstration arena will be the same as the training arena in terms of structure and complexity (same floor plan of the environment), but the positions of the objects will vary to assess the generality of your approach. We will also put some obstacles which are not on the static map to test your collision avoidance features.
-
-Your task is to program your robot to find the following objects in the scene:
-
-<img src="https://github.com/RobotTeaching/COMP4034/wiki/images/greenBin.png" height="200" title="A green rubbish bin" alt="A green rubbish bin"/>
-<img src="https://github.com/RobotTeaching/COMP4034/wiki/images/fireHydrant.png" height="200" title="A fire hydrant" alt="A fire hydrant"/>
-
-There may be multiples of each object in the scene and in this case, you should count the objects as you travel and mark their location on the map. You should utilise the robot’s sensory input and its actuators to guide the robot to each item. 
+There will be up to 6 objects (hydrants and trash cans) that your robot should find. There may be multiples of each object in the scene and in this case, you should count the objects as you travel and mark their location on the map. You should utilise the robot’s sensory input and its actuators to guide the robot to each item. 
 
 Success in locating an item is defined as: 
 1. Stopping at a safe distance from the object (you should be able to change this distance during the demo if asked), with a clear line of sight between robot and object.
@@ -70,12 +56,11 @@ The robot should also:
 * Avoid crashing into the walls or any other obstacles in the scene
 * Mark the location of found obstacles on the map
 
-We wil place some [beer cans](https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png) in the scene to make the task more challenging. These are also available in your model files, and are named `Beer` in the `Insert` tab of Gazebo. Your robot should not hit these or any other obstacle in the scene and you will be penalised in case of collisions: 
+We wil place some [beer cans](https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png) in the scene to make the task more challenging. Your robot should not hit these or any other obstacle in the scene and you will be penalised in case of collisions: 
 
 <img src="https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png" height="200" title="Some beer cans" alt="Some beer cans"/>
 
 You may choose any sensors available on the robot to drive your search behaviour. You may utilise any of the standard ROS packages or TurtleBot-specific third-party packages, however you will need to understand what your code is doing. Failure to explain the behaviour will be reflected as a penalty in your final mark. 
-
 
 # Extra information 
 
