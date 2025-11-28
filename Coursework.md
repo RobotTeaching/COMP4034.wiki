@@ -1,37 +1,3 @@
-# Important: map files available
-Download from this GitHub:
-* [comp4034_training.world](../../blob/main/comp4034_training.world)
-* [cwk_world.launch.py](../../blob/main/cwk_world.launch.py)
-* [cwk_map.pgm](../../blob/main/cwk_map.pgm)
-* [cwk_map.yaml](../../blob/main/cwk_map.yaml)
-
-Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
-
-
-# IMPORTANT SUBMISSION INFORMATION
-
-There are **four** separate elements being assessed, each with a different deadline. Please see bottom of page and Moodle for deadlines.
-
-1. Your team's ROS2 package. You will need to submit a buildable ROS2 package (or packages) to your team’s GitLab repository.
-2. A video of your robot running in simulation should also be added to your GitLab along with your readme. This will be used for moderation purposes. 
-3. Your team's simulator demo. You will **both need to attend the demo**, or you may fail for the demonstration or the entire coursework component. Demonstration slots are 30 minutes - up to 10 minutes for your team to set up, and rest for demonstration and questions. Only the behaviour demonstrated within the 5 minutes of your allocated demo time will be assessed. In other words, you should find as many objects as possible within 5 minutes. If you cannot make your demonstration for any reason (e.g., sickness) then you must let the module convenors (and your team-mate!) know as soon as possible and submit an EC.  
-4. An **individual** report. Each team member must submit an individual technical report (max 5 pages) that covers: 
-   * The overall logic and structure of the program.
-   * Your individual responsibilities and contributions.
-   * How you implemented your components and integrated them into the overall solution.
-   * How you tested and evaluated your components and the system as a whole.
-   * Your team management strategies.
-   * A short personal reflection on your work.
-   * Peer review 
-5. An **optional** robot demo. You will be given the opportunity to compete for extra 10 marks by demonstrating your solution in the real-world. We will only accept a bonus mark submission if your robot is ready to demonstrate on the day, which means you will need to show a decent solution before the robot demo. The real-world arena will share similarities with the Gazebo world (a green rubbish bin, a red fire hydrant) so your code should mostly be reusable. 
-
-# Key deadlines
-1. Code -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
-1. Video -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
-1. Demos -- to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
-1. Report -- Tuesday 23rd December 2025 (23:59 GMT) -- Moodle
-1. Optional robot demo - to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
-
 # COURSEWORK TASK
 
 Your robot is going on a treasure hunt: it should explore a known environment, detect predefined objects using its camera, and report their locations. Your robot will have a maximum running time of 5 minutes. Its performance will be assessed based on its behaviour during this time.
@@ -61,6 +27,41 @@ We wil place some [beer cans](https://github.com/RobotTeaching/COMP4034/wiki/ima
 <img src="https://github.com/RobotTeaching/COMP4034/wiki/images/beerCans.png" height="200" title="Some beer cans" alt="Some beer cans"/>
 
 You may choose any sensors available on the robot to drive your search behaviour. You may utilise any of the standard ROS packages or TurtleBot-specific third-party packages, however you will need to understand what your code is doing. Failure to explain the behaviour will be reflected as a penalty in your final mark. 
+
+# Map files for simulation
+Download from this GitHub:
+* [comp4034_training.world](../../blob/main/comp4034_training.world)
+* [cwk_world.launch.py](../../blob/main/cwk_world.launch.py)
+* [cwk_map.pgm](../../blob/main/cwk_map.pgm)
+* [cwk_map.yaml](../../blob/main/cwk_map.yaml)
+
+Put these into the appropriate folders (`.world` and `.launch.py` files into `turtlebot3_gazebo/worlds` and `/launch`; `.pgm` and `.yaml` wherever you are storing your maps).
+
+# IMPORTANT SUBMISSION INFORMATION
+
+There are **four** separate elements being assessed, each with a different deadline. Please see bottom of page and Moodle for deadlines.
+
+1. Your team's ROS2 package. You will need to submit a buildable ROS2 package (or packages) to your team’s GitLab repository.
+2. A video of your robot running in simulation should also be added to your GitLab along with your readme. This will be used for moderation purposes. 
+3. Your team's simulator demo. You will **both need to attend the demo**, or you may fail for the demonstration or the entire coursework component. Demonstration slots are 30 minutes - up to 10 minutes for your team to set up, and rest for demonstration and questions. Only the behaviour demonstrated within the 5 minutes of your allocated demo time will be assessed. In other words, you should find as many objects as possible within 5 minutes. If you cannot make your demonstration for any reason (e.g., sickness) then you must let the module convenors (and your team-mate!) know as soon as possible and submit an EC.  
+4. An **individual** report. Each team member must submit an individual technical report (max 5 pages) that covers: 
+   * The overall logic and structure of the program.
+   * Your individual responsibilities and contributions.
+   * How you implemented your components and integrated them into the overall solution.
+   * How you tested and evaluated your components and the system as a whole.
+   * Your team management strategies.
+   * A short personal reflection on your work.
+   * Peer review 
+5. An **optional** robot demo. You will be given the opportunity to compete for extra 10 marks by demonstrating your solution in the real-world. We will only accept a bonus mark submission if your robot is ready to demonstrate on the day, which means you will need to show a decent solution before the robot demo. The real-world arena will share similarities with the Gazebo world (a green rubbish bin, a red fire hydrant) so your code should mostly be reusable. 
+
+# Key deadlines
+1. Code -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
+1. Video -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
+1. Demos -- to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
+1. Report -- Tuesday 23rd December 2025 (23:59 GMT) -- Moodle
+1. Optional robot demo - to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
+
+
 
 # Extra information 
 
