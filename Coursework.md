@@ -55,11 +55,11 @@ There are **four** separate elements being assessed, each with a different deadl
 5. An **optional** robot demo. You will be given the opportunity to compete for extra 10 marks by demonstrating your solution in the real-world. We will only accept a bonus mark submission if your robot is ready to demonstrate on the day, which means you will need to show a decent solution before the robot demo. The real-world arena will share similarities with the Gazebo world (a green rubbish bin, a red fire hydrant) so your code should mostly be reusable. 
 
 # Key deadlines
-1. Code -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
-1. Video -- Monday 8th December 2025 (23:59 GMT) -- CS GitLab
-1. Demos -- to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
+1. Code -- Wednesday 10th December 2025 (17:00 GMT) -- CS GitLab
+1. Video -- Wednesday 10th December 2025 (17:00 GMT) -- CS GitLab
+1. Demos -- to be scheduled on the 11th and 12th of December (you will be given a slot) -- in person  
 1. Report -- Tuesday 23rd December 2025 (23:59 GMT) -- Moodle
-1. Optional robot demo - to be scheduled between the 8th and the 12th of December (you will be given a slot) -- in person  
+1. Optional robot demo - to be scheduled on the 12th of December (you will be given a slot) -- in person  
 
 
 
