@@ -1,4 +1,4 @@
-Welcome to the COMP4034 wiki! We will be using this space as a "lab book" - a set of exercises for you to work through to learn how to control the TurtleBot with ROS2. We call these exercises "minitasks". There are three minitasks that you should complete so that you are ready for the release of the final coursework. 
+Welcome to the COMP4034 wiki! We will be using this space as a "lab book", where we provide a set of Practicals for you to work through to learn how to control the TurtleBot with ROS2. 
 
 ## Using ROS in the labs (Docker quick-start guide)
 The lab machines in B85 use a Docker image to run ROS2 Humble on Ubuntu 22.04. To get the Docker image working, you need to do the following:
@@ -15,20 +15,18 @@ Your VSCode is now running the Docker container. To use ROS2, you will need to u
 * You should run your code (e.g. using `ros2 run ...`) from the root directory (`ros2_ws`)
 
 ## Using ROS outside of the labs
-We **strongly** recommend you set up an installation of ROS on your own machine, since B85 is only available during your timetabled lab slots. This will allow you to work on your code in simulation, before you try it on the real robots in the lab. You can use the page "ROS on your own machine" as a guide.
+You can use A32 machines to work outside timetabled lab hours, since B85 is only available during your timetabled lab slots.
+However, you can also set up ROS2 on your own machine, . This will allow you to work on your code in simulation, before you try it on the real robots in the lab. You can use the page "ROS2 on your own machine" as a guide.
 
-## Suggested working order
-We suggest you work through the lab book in the following order:
+## Suggested reading order
+We suggest you work through the following pages before starting:
 1. [[ROS2 basics]]
 1. [[Using git in this module]]
-1. [[Minitask 1]] - publish, subscribe, and go!
-1. [[Minitask 2]] - robot behaviours
-1. [[Minitask 3]] - robot vision and navigation
 
 ## Objects appearing in Gazebo (where they shouldn't)
 If you reset Gazebo, you may find objects appearing where they shouldn't! This is due to a cache error in Gazebo. Please close Gazebo (`ctrl+c` in the command line) then run:
 1. `pkill -9 gzserver gzclient`
-2. `rm -rf /tmp/gazebo*`
+1. `rm -rf /tmp/gazebo*`
 
 ## IMPORTANT: Lab safety
 You need to observe lab safety procedures at all time. Students who do not follow lab safety will be asked to leave the lab, which may impact their grade. If you have any questions about safety, just ask a lab demonstrator. The key points are:
