@@ -1,7 +1,7 @@
 # Using the Docker image on your own machine
 We have supplied a Docker image for this module that contains everything you need to get going. There are comprehensive install instructions on the [Github page](https://github.com/RobotTeaching/UON-RobotLab-Student-container), as well as the download for the image itself.
 
-# Installing ROS2 on your own machine (advanced)
+# Installing ROS2 on your own machine (alternative)
 If you would prefer to run ROS on an OS, instead of in a Docker container, you can follow the instructions below.
 
 **Important:** these instructions are a guide only! The install process will depend on how you plan to run Ubuntu, and what OS/hardware are on your host machine. Therefore, we cannot offer detailed installation support for your own machine.
