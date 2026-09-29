@@ -1,5 +1,6 @@
 Practical 1 is all about moving your robot! You will learn how to use Twist messages to drive your robot in a square, then how to use odometry information to refine your solution. 
 
+
 # Before you begin
 Make sure you have cloned the git repo so you have the practical1 skeleton code (refer back to Git basics if you need to) into the `/home/ros2_ws/src` folder on the lab machine containers:
 1. Bring up the Docker container on the B85 lab machine (follow ROS2 Basics if you need a reminder, or check the readme in the `~/COMP4034/src` folder on the lab machine)
@@ -69,3 +70,8 @@ This type of movement is called **closed-loop control**, as you will have learnt
 [Writing a publisher node](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-publisher-node)
 
 [Writing a subscriber node](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html#write-the-subscriber-node)
+
+
+
+## Generative AI policy
+You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
