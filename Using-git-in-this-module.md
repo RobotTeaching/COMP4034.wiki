@@ -1,8 +1,8 @@
 # If you can already use git, read this first
 If you have experience of using git, or other similar version control, then you can skim through most of this page. Some highlights are included at the top here that you need to make sure you have done, so that you can fully engage with the module.
-1. You will need access to [CS GitLab](https://projects.cs.nott.ac.uk)! You should sign-in to the CS GitLab server to activate your account. If you receive any kind of error message, fill in [this form](https://forms.office.com/Pages/ResponsePage.aspx?id=7qe9Z4D970GskTWEGCkKHqFAJAlg3IBLqnS9TdPCEFZUN1FFMkZLUEpRUE5URTdTTjBaRzRPUVQzMC4u).
-2. Skeleton code is provided on this GitHub page, so you'll need to clone it
-3. Submission code goes onto the CS GitLab, where you will be assigned a team repository
+1. You will need access to [CS GitLab](https://projects.cs.nott.ac.uk)! You should sign-in to the CS GitLab server to activate your account. If you receive any kind of error message, fill in [this form](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=7qe9Z4D970GskTWEGCkKHnMugn6I_xBFsCTVl4S2TRFUMlRFVTFaN0Y0T1E5WE5FWkFIMlNKREFPVS4u).
+2. Skeleton code is provided on this GitHub page, so you'll need to clone it.
+3. Submission code goes onto the CS GitLab, where you will be assigned a team repository.
 
 If you need more detail about any of those steps, you can find it on this page. 
 
@@ -68,7 +68,7 @@ We also need to set up an access token for security. Click your user icon (top r
 **Note:** If you run into permissions issues when trying to do this in Docker, make sure you are in the right folder. You can only `git init` inside the `src` folder.
 
 1. The first thing to do is create a new folder inside `~/ros2_ws/src/` for your submission code
-1. Copy the `minitask_` folders from the lab code folder into your submission code folder
+1. Copy the `practical_` folders from the lab code folder into your submission code folder
 1. Open your submission code folder in the terminal (you can right-click in the window, then "Open in terminal")
 1. Run the command `git init`. This creates a new git repository in your submission code folder
 1. Run the command `git remote add origin https://projects.cs.nott.ac.uk/[your_repo].git` (copy it from the readme on GitLab to avoid mistakes)
@@ -83,7 +83,7 @@ You should get a message ending with "Branch 'main' set up to track remote branc
 
 # Git workflow
 
-![Flowchart of the suggested git workflow](https://github.com/RobotTeaching/COMP4034_AUT_2526/blob/main/images/git%20workflow.png)
+![Flowchart of the suggested git workflow](https://github.com/RobotTeaching/COMP4034/blob/main/images/git%20workflow.png)
 
 # Useful links
 [Download git and access git tutorials](https://git-scm.com/) 
