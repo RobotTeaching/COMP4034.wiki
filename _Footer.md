@@ -1,5 +1,5 @@
 **Welcome!** We are delighted for you to use and adapt the materials from this introductory Autonomous Mobile Robotics module.
 
-This work is licensed under a **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)**: Users cannot use the material for commercial purposes (i.e., they cannot sell it or use it as the basis for a paid service). They can still use it freely for teaching, research, and personal projects that don't generate profit.
+This work is licensed under a **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)**: ou are free to share and adapt it for teaching, research and personal projects, as long as you give appropriate credit and do not use it commercially (for example, by selling it or using it as the basis for a paid service).
 
-If you are using our material, we kindly ask you to send a brief message to **ayse.kucukyilmaz@nottingham.ac.uk**. This helps us personally track and celebrate the positive impact and reach of our work. Thank you!
+If you are using our material, we would be grateful if you could let us know at **ayse.kucukyilmaz@nottingham.ac.uk**. It helps us track the impact of our work. Thank you!
