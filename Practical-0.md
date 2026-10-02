@@ -39,7 +39,9 @@ It will rapidly become annoying to need to `ros2 run` in multiple terminals for 
 ## `ros2 node`
 This set of CLI tools enables us to get some information on the `Nodes` in an active ROS2 system.
 
-In your new terminal, run `ros2 node list`. This will give you a list of the currently running nodes. You should see your `/minimal_publisher` and `/minimal_subscriber` (if not, make sure your two nodes are running). Where in the code is this name set?
+In your new terminal, run `ros2 node list`. This will give you a list of the currently running nodes. You should see your `/minimal_publisher` and `/minimal_subscriber` (if not, make sure your two nodes are running). 
+
+❓ Where in the python code is this name set?
 
 The next useful command is `ros2 node info <node_name>`. In the same terminal, run `ros2 node info /minimal_publisher`. This command gives us some important details about a running node, including what topics it subcribes/publishes. This is a useful command to check if your nodes are talking to eachother!
 
