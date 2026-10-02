@@ -1,5 +1,6 @@
 # Introduction to ROS2 
-**Before you start:** we will be using the Linux command line during this module. If you are not familiar with the command line, you can find resources at the bottom of this tutorial to help you. When you encounter a command you don't recognise, look it up and try to understand what it does.
+> [!IMPORTANT]
+> **Before you start:** we will be using the Linux command line during this module. If you are not familiar with the command line, you can find resources at the bottom of this tutorial to help you. When you encounter a command you don't recognise, look it up and try to understand what it does.
 
 COMP4034 uses ROS2 Humble Hawksbill (usually just called ROS 2 Humble) as the middleware for communicating with and controlling our robots. Humble is available on all B85 lab machines through a Docker container, and you can set up the same environment on your own machine. You do not need to install ROS 2 directly on your computer to complete the module. We provide a Docker-based environment for working with ROS 2. See [[ROS2 on your own machine]]. 
 
@@ -10,7 +11,7 @@ COMP4034 uses ROS2 Humble Hawksbill (usually just called ROS 2 Humble) as the mi
 1. How to teleoperate (drive around) the TurtleBot in simulation 
 
 ## Initial setup
-ROS2 is already installed on the lab machines and runs inside a Docker container. You will need to start the container every time you sign-in to the lab machines. 
+ROS2 is already installed on the lab machines and runs inside a Docker container. **You will need to start the container every time you sign-in to the lab machines.**
 1. Open a terminal, and `cd ~/COMP4034/src`
 2. In your terminal, open VSCode with `code .` (note the full-stop! This allows VSCode to run and you to continue using the terminal)
 3. In your terminal, type `xhost +local:docker`. You will get a message that local network connections have been added to the access control list if this is successful 
@@ -18,7 +19,7 @@ ROS2 is already installed on the lab machines and runs inside a Docker container
 
 If this is successful, you will see a new terminal prompt open inside VSCode that's pointing to `/home/ros2_ws`. This is the terminal where you will run your ROS2 commands. Start by running `source /opt/ros/humble/setup.bash`.
 
-You will also need to build your packages (when you start developing in Practical 1) by running `colcon build`, then `source install/setup.bash`.
+You will also need to build your packages by running `colcon build`, then `source install/setup.bash`.
 
 You can check your setup so far by typing `ros2 topic list` into this terminal and checking it returns some topics (if nothing else is running, you should see `/rosout` and `/parameter_events`).
 
@@ -26,13 +27,17 @@ You can check your setup so far by typing `ros2 topic list` into this terminal a
 You can now run the TurtleBot simulation. 
 1. Run the following command inside the VSCode terminal: `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`
 
-**Important notes about Gazebo** Gazebo (the TurtleBot simulation software) might take a few minutes to launch the first time as it loads in the world file. You may also find it doesn't open successfully the first time, due to the "spawn service" being unavailable. This is a strangeness with Gazebo itself trying to use a service before Gazebo has started it properly (!) - if this happens, `ctrl+c` in the terminal running Gazebo and try launching it again. 
+> [!NOTE]
+> Gazebo (the TurtleBot simulation software) might take a few minutes to launch the first time as it loads in the world file. You may also find it doesn't open successfully the first time, due to the "spawn service" being unavailable. This is a strangeness with Gazebo itself trying to use a service before Gazebo has started it properly (!) - if this happens, `ctrl+c` in the terminal running Gazebo and try launching it again. 
 
 Once it's successfully launched, it should open the world below:
 
 ![Gazebo TurtleBot3 World](https://emanual.robotis.com/assets/images/platform/turtlebot3/simulation/gazebo_world.png)
 
-We will leave this open for the rest of this tutorial. It's important to make sure you don't close the terminal running Gazebo, else the simulation will close and you'll need to restart it. You can also ignore the warning that Gazebo displays about reaching EoL. 
+We will leave this open for the rest of this tutorial. 
+
+> [!CAUTION]
+> Don't close the terminal running Gazebo, else the simulation will close and you'll need to restart it. You can also ignore the warning that Gazebo displays about reaching EoL. 
 
 ## Exploring Nodes, Topics and Messages
 ROS2 predominantly uses a publisher/subscriber architecture for communication. We will go into more detail in the lectures, but for now it's easy to understand "nodes" as small programs that each do one job. Nodes communicate with one another using topics, which carry messages of a defined type. A simple example of how these concepts work is below, using a node that runs the robot's LIDAR and a node that runs the robot's movement: 
@@ -41,7 +46,11 @@ ROS2 predominantly uses a publisher/subscriber architecture for communication. W
 
 Go back to VSCode and open a new terminal - click the "+" sign at the right of the bar where "PROBLEMS | OUTPUT | DEBUG CONSOLE | ..." are displayed.
 
-In this new terminal tab, run the command `rqt`. RQT is a tool that allows us to visualise different elements of our ROS system. In this instance, we will set it up to show us the nodes and topics actively publishing. You will need to press `Plugins > Introspection > Node Graph` in the top bar of RQT. Select your check-boxes to match the image below and press the refresh button. 
+In this new terminal tab:
+1. Source the terminal `source install/setup.bash` **You need to do this to every new terminal!** 
+2. run the command `rqt`. 
+
+RQT is a tool that allows us to visualise different elements of our ROS system. In this instance, we will set it up to show us the nodes and topics actively publishing. Press `Plugins > Introspection > Node Graph` in the top bar of RQT. Select your check-boxes to match the image below and press the refresh button. 
 
 In RQT, the circles are nodes and the rectangles are topics. You will need to use the terminal to find out what message type is used by each topic. Open a new terminal tab in VSCode (so that you keep RQT running in the background) run the command `ros2 topic list -t`. 
 
