@@ -13,8 +13,9 @@ Now, put your robot on the raised box (so the wheels are off the ground) and tur
 The robots don't have a visual output, so the easiest way to check when the robot finishes its boot sequence and becomes available is to run `ros2 topic list` in a terminal inside VSCode (your Docker container). You may need to run it a few times while the robot boots up (try every few seconds). When you can see the topic `/cmd_vel`, your robot is ready to go! 
 
 ## Turning the robot off
-Turning the robot off is the reverse sequence of booting it up. Firstly, make sure you have stopped running any code on the robot by `ctrl+c` in any terminals running. 
+Turning the robot off is the reverse sequence of booting it up. Firstly, make sure you have stopped running any code on the robot by `ctrl+c` in any terminals running. Then, turn off the robot at the switch. 
 
-Then, turn off the robot at the switch. 
+> [!CAUTION]
+> Please make sure you turn off your robot at the switch before pulling the battery out! Hot-swapping the battery can cause damage!
 
 Finally, you can remove the battery. Remember to put it in the "discharged" bag.
