@@ -1,6 +1,7 @@
 # Using the real robots
-## Before you start
-You cannot run Gazebo and the real robot at the same time. Gazebo uses some of the same topics as the physical robot, and will cause noise in those channels that can make the robot move unexpectedly. Before you turn on your robot, make sure Gazebo is closed. (The reverse is also true: turn your robot off before you use the simulation again!)
+
+> [!WARNING]
+> You cannot run Gazebo and the real robot at the same time. Gazebo uses some of the same topics as the physical robot, and will cause noise in those channels that can make the robot move unexpectedly. Before you turn on your robot, make sure Gazebo is closed. (The reverse is also true: turn your robot off before you use the simulation again!)
 
 ## Starting the robot
 Before you can get started with your robot, you'll need a battery and to turn the robot on (this may seem obvious, but you'd be surprised!) 
