@@ -17,7 +17,7 @@ For this session, we will use the excellent ROS2 Humble Hawksbill documentation 
 
 Make sure the docker container is running, and you are in a sourced terminal.
 
-## Pub/Sub
+# Basic Publisher and Subscriber
 Please work through this tutorial [Creating a subcriber+publisher](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html). Make sure you always follow the `linux` and `python` options.
 
 Don't rush through the content, please read the code and descriptions in detail for your own understanding.
