@@ -34,7 +34,7 @@ Follow lab safety procedures at all times. Students who do not may be asked to l
 
 > [!CAUTION]
 > ## Generative AI policy
-> You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
+> You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offense. **During assessments we expect you to explain all code you submit. Failure to do so may result with a zero mark**. 
 
 ## Using ROS in the labs (Docker quick-start guide)
 The lab machines in B85 use a Docker image to run ROS2 Humble on Ubuntu 22.04. To get the Docker image working, you need to do the following:
