@@ -58,7 +58,7 @@ Topics in ROS2 have predefined message structures, and being able to understand 
 
 ---
 
-That's all! If you still have time, feel free to start checking out [[Pratical 1]].
+That's all! If you still have time, feel free to start checking out [[Practical 1]].
 
 ---
 ## Resources
