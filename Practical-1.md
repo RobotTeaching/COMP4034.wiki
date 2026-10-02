@@ -63,7 +63,7 @@ Let's look at the `odom_callback` method in `minitask_1.py`. You'll have noticed
 ❓ Don't forget you can use RQT to find out more about the message type! 
 
 > [!NOTE]
-> You'll see that the message type `Pose` uses quaternions to represent rotation. You don't need a mathematical understanding of quarternions for this module; instead you will want to translate the quarternion (x,y,z,q) into Euler angles (x,y,z) and vice versa as necessary. You could try implement this yourself, or use functions from the internet. You'll need a `euler_to_quat()` and `quat_to_euler()` function
+> Unlike `Twist`, the message type `Pose` uses [quaternions to represent 3D rotation](https://en.wikipedia.org/wiki/Quaternion). You don't need a mathematical understanding of quarternions for this module; instead you will want to translate them (x,y,z,w) into Euler angles (x,y,z) and vice versa as necessary. You could try implement this yourself, or use functions from the internet. You'll need a `quat_to_euler()` function.
 
 ## Step 2: driving around in a (better) square 🤖
 1. Save a copy of your old code for driving in a square. You will need to submit this file to GitLab.
