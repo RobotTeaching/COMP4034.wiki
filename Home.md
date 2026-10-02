@@ -15,7 +15,7 @@ Throughout the module, there will be 5 Practicals we will expect you to complete
 | Practical   | Released  | Due by | Weight 
 | ----------- | --------- | ------ | ------
 | P0 (Intro)  | 6 OCT     | N/A    | 0% 
-| P1 (Behaviours) | 7 OCT | 10 OCT | 10%
+| P1 (Behaviours) | 7 OCT | 20 OCT | 10%
 
 > [!NOTE]
 > Check Moodle for more details on assessment.
