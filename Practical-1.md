@@ -1,11 +1,17 @@
-Practical 1 is all about moving your robot! You will learn how to use Twist messages to drive your robot in a square, then how to use odometry information to refine your solution. 
+Practical 1 is all about moving your robot! You will learn how to use `Twist` messages to drive your robot in a square, then how to use odometry information to refine your solution. 
 
+> [!IMPORTANT]
+> These practicals work on simulation first! 
+> Your turtlebot must be OFF before you run any `turtlebot3_gazebo` command. 
+> Once you can show us your code working in simulation, please ask us to give you a battery.
 
 # Before you begin
 Make sure you have cloned the git repo so you have the practical1 skeleton code (refer back to Git basics if you need to) into the `/home/ros2_ws/src` folder on the lab machine containers:
 1. Bring up the Docker container on the B85 lab machine (follow ROS2 Basics if you need a reminder, or check the readme in the `~/COMP4034/src` folder on the lab machine)
 2. In a VSCode terminal, `cd src` then run `git clone https://github.com/RobotTeaching/COMP4034.git` 
-3. In the same VSCode terminal, once the clone has completed, try running `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`. There's a strangeness with Gazebo where it tries to use services before it's started them, so the "spawn service" may fail. If it does, `ctrl+c` in the terminal and launch Gazebo again (this time, it should have already started the service from the last time!)
+3. In the same VSCode terminal, once the clone has completed, try running `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`. 
+> [!IMPORTANT] 
+> There's a strangeness with Gazebo where it tries to use services before it's started them, so the "spawn service" may fail. If it does, `ctrl+c` in the terminal and launch Gazebo again (this time, it should have already started the service from the last time!)
 
 # Goals
 By the end of this practical, you should be able to:
@@ -28,7 +34,7 @@ You can follow the instructions in ROS2 Basics to start the TurtleBot simulation
 * In your terminal, navigate to your workspace using `cd ros2_ws`
 * Run the following command: `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`
 
-Then, in a new terminal tab, you need to build the skeleton code. Since this is the first time you're using ROS2, start by running `colcon build` in the `ros2_ws` director (this make take a while, start thinking about your strategy for driving in a square while you're waiting!). When the build has finished run `source install/setup.bash`.
+Then, in a new terminal tab, you need to build the skeleton code. Since this is the first time you're using ROS2, start by running `colcon build` in the `ros2_ws` directory (this make take a while, start thinking about your strategy for driving in a square while you're waiting!). When the build has finished run `source install/setup.bash`.
 
 Now you can run your code: `ros2 run minitask_1 minitask1`
 
@@ -39,12 +45,12 @@ Stop the code running (`ctrl + c` in the terminal running the code).
 ## Step 3: driving around in a square 🤖
 Now, make some changes to the code so that your robot drives around in a square. You'll need to think about how you'll continuously drive forwards for a distance, and how you'll turn. 
 
-**Hint:** linear velocity is in metres/second, angular velocity is in radians/second.
+> [!TIP]
+> Linear velocity is in metres/second, angular velocity is in radians/second.
 
-When you make changes to the code, you'll need to rebuild. You can build only your minitask_1 package using `colcon build --packages-select minitask_1`. Make sure you re-source `setup.bash` from the `install` folder as well! 
+**Whenever you make changes to the code, you'll need to rebuild.** You can build only your minitask_1 package using `colcon build --packages-select minitask_1`. Make sure you re-source `setup.bash` from the `install` folder as well (`source install/setup.bash`). 
 
-We call this type of movement **open-loop control**, which you will have learnt about in the lectures. 
-
+We call this type of movement **open-loop control**, which you will have learnt about in the lectures.
 
 # Using odometry to refine your TurtleBot's movement (subscribing to the /odom topic) 
 You'll notice that your robot's square starts off well, but then gets a bit wobbly! This is because open-loop control doesn't incorporate any feedback about the robot's actual location, and over time tiny inaccuracies in the way the robot measures its wheels turning begin to accumulate. 
@@ -56,11 +62,12 @@ Let's look at the `odom_callback` method in `minitask_1.py`. You'll have noticed
 
 ❓ Don't forget you can use RQT to find out more about the message type! 
 
-**Note about quaternions:** you'll see that the message type `Pose` uses quaternions to represent rotation. You don't need to understand what a quaternion is or how it works (unless you want to!) and instead you'll want to translate the quaternion into Euler angles (x, y, z). You can figure this out yourself if you really want to, or you can find the standard method to do this online (just make sure you reference it!)
+> [!NOTE]
+> You'll see that the message type `Pose` uses quaternions to represent rotation. You don't need a mathematical understanding of quarternions for this module; instead you will want to translate the quarternion (x,y,z,q) into Euler angles (x,y,z) and vice versa as necessary. You could try implement this yourself, or use functions from the internet. You'll need a `euler_to_quat()` and `quat_to_euler()` function
 
 ## Step 2: driving around in a (better) square 🤖
-1. Save a copy of your old code for driving in a square. You will need to submit this file to GitLab
-2. Edit the code you are running to use the odometry information. The goal is to get the robot to drive in the neatest square possible, by using the odometry information to correct any drift 
+1. Save a copy of your old code for driving in a square. You will need to submit this file to GitLab.
+2. Edit the code you are running to use the odometry information. The goal is to get the robot to drive in the neatest square possible: **use the odometry information to correct any drift** 
 
 This type of movement is called **closed-loop control**, as you will have learnt about in the lecture.
 
