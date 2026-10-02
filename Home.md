@@ -24,6 +24,8 @@ Follow lab safety procedures at all times. Students who do not may be asked to l
 * Do not hot plug batteries: turn your robot off at the switch before unplugging
 * LiPos should be taken from the "charged" bag, and put into the "discharged" bag after use
 
+## Generative AI policy
+You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
 
 ## Using ROS in the labs (Docker quick-start guide)
 The lab machines in B85 use a Docker image to run ROS2 Humble on Ubuntu 22.04. To get the Docker image working, you need to do the following:
