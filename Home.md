@@ -10,7 +10,15 @@ This is your lab guide for the module, where you will find a set of Practicals t
 1. Read [[Using real robots]] before you use the physical robots.
 
 **The Practicals:**
-Work through these in order:
+Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. Practicals will be assessed during the lab sessions. The last Practical will also involve a written report. Below you will find a table with more details:
+
+| Practical   | Released  | Due by | Weight 
+| ----------- | --------- | ------ | ------
+| P0 (Intro)  | 6 OCT     | N/A    | 0% 
+| P1 (Behaviours) | 7 OCT | 10 OCT | 10%
+
+> [!NOTE]
+> Check Moodle for more details on assessment.
 
 ## IMPORTANT: Lab safety
 Follow lab safety procedures at all times. Students who do not may be asked to leave the lab, which could affect their grade. If you have any questions about safety, ask a lab demonstrator. The key points are:
@@ -24,8 +32,9 @@ Follow lab safety procedures at all times. Students who do not may be asked to l
 * Do not hot plug batteries: turn your robot off at the switch before unplugging
 * LiPos should be taken from the "charged" bag, and put into the "discharged" bag after use
 
-## Generative AI policy
-You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
+> [!CAUTION]
+> ## Generative AI policy
+> You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
 
 ## Using ROS in the labs (Docker quick-start guide)
 The lab machines in B85 use a Docker image to run ROS2 Humble on Ubuntu 22.04. To get the Docker image working, you need to do the following:
