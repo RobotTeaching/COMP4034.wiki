@@ -2,6 +2,8 @@
 
 This is your lab guide for the module, where you will find a set of Practicals to work through to learn how to control the TurtleBot with ROS2. We recommend keeping your own notes as you go, such as commands that worked, problems you hit and how you fixed them, as they will be useful for your coursework and revision.
 
+We have also created an interactive guide to help you follow the lecture materials: [Interactive Robotics Material](https://comp4034.dev/)
+
 ## Where do I start?
 **Before your first lab:**
 1. Work through [[ROS2 basics]].
