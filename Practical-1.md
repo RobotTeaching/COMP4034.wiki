@@ -5,8 +5,12 @@ Practical 1 is all about moving your robot! You will learn how to use `Twist` me
 > Your turtlebot must be OFF before you run any `turtlebot3_gazebo` command. 
 > Once you can show us your code working in simulation, please ask us to give you a battery.
 
+# Preparation
+Make sure you complete the [[ROS2 basics]]. In addition please go over the [ROS2 Humble tutorials](https://docs.ros.org/en/humble/Tutorials.html). We recommend completing the [First steps with ROS - learning path](https://docs.ros.org/en/humble/First-Steps.html), going through [Beginner: CLI tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html) (you can skip services, actions, and parameters) and [Beginner: Client libraries](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries.html) until the creating interfaces tutorial (please go over Python tutorials only.)
+
+
 # Before you begin
-Make sure you have cloned the git repo so you have the practical_1 skeleton code (refer back to Git basics if you need to) into the `/home/ros2_ws/src` folder on the lab machine containers:
+Make sure you have cloned the git repo so you have the practical_1 skeleton code (refer back to [[Git basics]] if you need to) into the `/home/ros2_ws/src` folder on the lab machine containers:
 1. Bring up the Docker container on the B85 lab machine (follow ROS2 Basics if you need a reminder, or check the readme in the `~/COMP4034/src` folder on the lab machine)
 2. In a VSCode terminal, `cd src` then run `git clone https://github.com/RobotTeaching/COMP4034.git` 
 3. In the same VSCode terminal, once the clone has completed, try running `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`. 
