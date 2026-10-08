@@ -63,9 +63,9 @@ We also need to set up an access token for security. Click your user icon (top r
 
 **Note:** If you run into permissions issues when trying to do this in Docker, make sure you are in the right folder. You can only `git init` inside the `src` folder.
 
-1. The first thing to do is create a new folder inside `~/ros2_ws/src/` for your submission code
-1. Copy the `practical_` folders from the lab code folder into your submission code folder
-1. Open your submission code folder in the terminal (you can right-click in the window, then "Open in terminal")
+1. Clone the COMP4034 repository inside `~/ros2_ws/src/`
+1. Go inside the new repository `cd COMP4034`
+1. Delete `.git` folder `rm -rf .git` 
 1. Run the command `git init`. This creates a new git repository in your submission code folder
 1. Run the command `git remote add origin https://projects.cs.nott.ac.uk/[your_repo].git` (copy it from the readme on GitLab to avoid mistakes)
 1. Run `git branch -M main`
