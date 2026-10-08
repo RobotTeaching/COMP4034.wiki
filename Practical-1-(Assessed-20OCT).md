@@ -47,7 +47,7 @@ Now you can run your code: `ros2 run practical_1 practical_1`
 Stop the code running (`ctrl + c` in the terminal running the code). 
 
 ## Step 3: driving around in a square 🤖
-Now, make some changes to the code so that your robot drives around in a square. You'll need to think about how you'll continuously drive forwards for a distance, and how you'll turn. 
+Now, make some changes to the code so that your robot drives around in a square with a side of 1m. You'll need to think about how you'll continuously drive forwards for a distance, and how you'll turn. 
 
 > [!TIP]
 > Linear velocity is in metres/second, angular velocity is in radians/second.
