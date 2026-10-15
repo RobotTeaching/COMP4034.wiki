@@ -14,10 +14,11 @@ We have also created an interactive guide to help you follow the lecture materia
 **The Practicals:**
 Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. Practicals will be assessed during the lab sessions. The last Practical will also involve a written report. Below you will find a table with more details:
 
-| Practical   | Released  | Due by | Weight 
-| ----------- | --------- | ------ | ------
-| P0 (Intro)  | 6 OCT     | N/A    | 0% 
-| P1 (Behaviours) | 7 OCT | 20 OCT | 10%
+| Practical       | Released  | Due by (12pm) | Weight 
+| -----------     | --------- | ------        | ------
+| P0 (Intro)      | 6 OCT     | N/A           | 0% 
+| P1 (Twist)      | 7 OCT     | 20 OCT        | 10%
+| P2 (Behaviours) | 20 OCT    | 3 NOV         | 20%
 
 > [!NOTE]
 > Check Moodle for more details on assessment.
