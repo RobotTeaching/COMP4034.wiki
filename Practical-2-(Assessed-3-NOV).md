@@ -75,64 +75,8 @@ There are three key parts of this message we're interested in:
 
 (Hint: You should have found out that `ranges` is the returned distances for all LIDAR scans. The LIDAR scans 360 degrees, so `ranges` is `[0]` to `[359]`. This hint previously implied there were 365 degrees in a circle, _whoops!_)
 
-> [!WARNING]
-Previewing wiki-practical-2-release.md
-# Robot Behaviours
-                ...
-        ],
-},
-```
-
-We can add an entrypoint for our `new_node.py` as follows:
-
-```python
-entry_points={
-        'console_scripts': [
-                'new' = practical_2.new_node:main'
-        ],
-},
-```
-
-Then, to run our code, we `colcon build`, `source install/setup.bash` then `ros2 run practical_2 new`
-
-# Before you begin
-Pull the code skeleton from our GitHub and move it into the right place in your Docker setup. Have a look at the package structure and you might notice something... 
-
-🤖 Let's talk code structure:
-1. When writing ROS2 code, you should keep your sensor callbacks to **only** processing the incoming sensor data. The logic of what you do with that sensor data should go elsewhere, e.g. into some kind of control method. For this code, you can start by using the timer callback as the controller. 
-2. **Each behaviour should be its own ROS2 node, in its own package.** Consider this a stretch exercise for this task, and we'll cover this in more detail in the next practical.
-
-> [!INFO]
-> You may want to use the TurtleBot House map for this task, as it has more straight walls for your robot to follow. Launch it using `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py`
-
-# Goals
-By the end of this practical, you should be able to:
-* Have your robot avoid obstacles using the LIDAR
-* Have your robot following a wall using LIDAR
-* Implement 3 robot behaviours
-* Build a state machine so your robot can use its behaviours 
-
-# Behaviour 1: obstacle avoidance with LIDAR 
-
-## Task 1: using the skeleton to understand LIDAR messages
-Firstly, start the TurtleBot simulation using `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`, then open up RQT using `rqt`. 
-
-In RQT, use the message type browser (see Practical1 if you need a refresher) to find the message type LaserScan (take a guess at which message package it's in!) 
-
-There are three key parts of this message we're interested in:
-1. `range_min`
-2. `range_max`
-3. ranges
-
-❓ What type are each of these variables? 
-
-❓ What is each variable representing?
-
-🤖 Now, open up the skeleton code `practical_2.py` and find the callback method that processes the LIDAR data. There are some "unknown variables" you will need to name by experimenting with the robot in different locations: `direction_1` to `direction_4`. You should name those variables something more descriptive. 
-
-(Hint: You should have found out that `ranges` is the returned distances for all LIDAR scans. The LIDAR scans 360 degrees, so `ranges` is `[0]` to `[359]`. This hint previously implied there were 365 degrees in a circle, _whoops!_)
-
-**IMPORTANT NOTE**: Due to changes in hardware and settings, in some machines you may get less than 360 scan values (please check the `length` of your `ranges` array. If you have less than 360 values, you should look at your `angle_increment`, which is the angle increment between two consecutive scan lines, i.e. `angle_increment` x `len(ranges)` should return something close to 2PI. In such a case, you should work out the left/right/front/back directions as necessary using arithmetics.
+> [!WARNING] 
+> **IMPORTANT NOTE**: Due to changes in hardware and settings, in some machines you may get less than 360 scan values (please check the `length` of your `ranges` array. If you have less than 360 values, you should look at your `angle_increment`, which is the angle increment between two consecutive scan lines, i.e. `angle_increment` x `len(ranges)` should return something close to 2PI. In such a case, you should work out the left/right/front/back directions as necessary using arithmetics.
 
 ❓ What LIDAR readings to you get when something is too far away for the robot to detect? 
 
@@ -219,85 +163,6 @@ There are lots of exploration strategies that you'll hear about in the lectures 
 
 # Linking the behaviours with a state machine 
 Now you have three behaviours, how can you structure them so the robot is always doing something sensible? You will need to decide on:
-Previewing wiki-practical-2-release.md
-# Robot Behaviours
-                ...
-        ],
-},
-```
-
-We can add an entrypoint for our `new_node.py` as follows:
-
-```python
-entry_points={
-        'console_scripts': [
-                'new' = practical_2.new_node:main'
-        ],
-},
-```
-
-Then, to run our code, we `colcon build`, `source install/setup.bash` then `ros2 run practical_2 new`
-
-# Before you begin
-Pull the code skeleton from our GitHub and move it into the right place in your Docker setup. Have a look at the package structure and you might notice something... 
-
-🤖 Let's talk code structure:
-1. When writing ROS2 code, you should keep your sensor callbacks to **only** processing the incoming sensor data. The logic of what you do with that sensor data should go elsewhere, e.g. into some kind of control method. For this code, you can start by using the timer callback as the controller. 
-2. **Each behaviour should be its own ROS2 node, in its own package.** Consider this a stretch exercise for this task, and we'll cover this in more detail in the next practical.
-
-> [!INFO]
-> You may want to use the TurtleBot House map for this task, as it has more straight walls for your robot to follow. Launch it using `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py`
-
-# Goals
-By the end of this practical, you should be able to:
-* Have your robot avoid obstacles using the LIDAR
-* Have your robot following a wall using LIDAR
-* Implement 3 robot behaviours
-* Build a state machine so your robot can use its behaviours 
-
-# Behaviour 1: obstacle avoidance with LIDAR 
-
-## Task 1: using the skeleton to understand LIDAR messages
-Firstly, start the TurtleBot simulation using `ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py`, then open up RQT using `rqt`. 
-
-In RQT, use the message type browser (see Practical1 if you need a refresher) to find the message type LaserScan (take a guess at which message package it's in!) 
-
-There are three key parts of this message we're interested in:
-1. `range_min`
-2. `range_max`
-3. ranges
-
-❓ What type are each of these variables? 
-
-❓ What is each variable representing?
-
-🤖 Now, open up the skeleton code `practical_2.py` and find the callback method that processes the LIDAR data. There are some "unknown variables" you will need to name by experimenting with the robot in different locations: `direction_1` to `direction_4`. You should name those variables something more descriptive. 
-
-(Hint: You should have found out that `ranges` is the returned distances for all LIDAR scans. The LIDAR scans 360 degrees, so `ranges` is `[0]` to `[359]`. This hint previously implied there were 365 degrees in a circle, _whoops!_)
-
-**IMPORTANT NOTE**: Due to changes in hardware and settings, in some machines you may get less than 360 scan values (please check the `length` of your `ranges` array. If you have less than 360 values, you should look at your `angle_increment`, which is the angle increment between two consecutive scan lines, i.e. `angle_increment` x `len(ranges)` should return something close to 2PI. In such a case, you should work out the left/right/front/back directions as necessary using arithmetics.
-
-❓ What LIDAR readings to you get when something is too far away for the robot to detect? 
-
-## Task 2: driving forwards and not hitting things
-Now that you know what the LIDAR data looks like, you can get your robot to drive forwards until it gets too close to something. Since the LIDAR data is in increments of 1 degree, one single reading won't be enough to establish if you're too close to something (since that single LIDAR scan might miss the object!). 
-
-❓ Decide on a range of scan points to consider when deciding if you're too close to something
-
-❓ Decide on a sensible way to aggregate the data over multiple LIDAR points into a single reading
-
-❓ How close is "too close"? The LIDAR returns readings in metres, so use that to make a good first guess, then experiment! 
-
-🤖 You should issue a Twist message to drive forwards, until the robot is too close to something. Then, publish a Twist with everything set to zero to stop the robot. 
-
-## Task 3: avoiding obstacles
-You understand the LIDAR data, you can stop the robot if it's too close to something... now it's time to avoid the object! This is broadly divided into 3 steps:
-1. Drive forwards while the space is clear
-2. Detect that an object is too close
-3. Turn until the space in front of you is clear
-
-🤖 Write some code to implement basic obstacle avoidance. Hint: you'll need the information you found out earlier about what data the LIDAR returns when obstacles are too far away to be detected. 
-
 # Behaviour 2: wall-following with LIDAR 
 For this behaviour, your robot should be able to decide if there is a wall on its left- or right-hand side and then follow that wall in the straightest line it can. It should also keep a sensible distance away from the wall to avoid collisions. 
 
