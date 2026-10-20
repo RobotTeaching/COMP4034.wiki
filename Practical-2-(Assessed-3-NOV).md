@@ -23,7 +23,7 @@ We can add an entrypoint for our `new_node.py` as follows:
 ```python
 entry_points={
         'console_scripts': [
-                'new' = practical_2.new_node:main'
+                'new' = `practical_2.new_node:main'
         ],
 },
 ```
