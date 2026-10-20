@@ -12,7 +12,9 @@ We have also created an interactive guide to help you follow the lecture materia
 1. Read [[Using real robots]] before you use the physical robots.
 
 **The Practicals:**
-Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. Practicals will be assessed during the lab sessions. The last Practical will also involve a written report. Below you will find a table with more details:
+
+>[!WARNING]
+> Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. **Practicals will be assessed during the Tuesday lab session (on the dealine day)**. The last Practical will also involve a written report. Below you will find a table with more details:
 
 | Practical       | Released  | Due by (12pm) | Weight 
 | -----------     | --------- | ------        | ------
