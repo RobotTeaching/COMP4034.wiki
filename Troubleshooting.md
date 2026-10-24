@@ -36,6 +36,29 @@ If you reset Gazebo, you may find objects appearing where they shouldn't. This i
 1. `pkill -9 gzserver gzclient`
 2. `rm -rf /tmp/gazebo*`
 
+## Q7. Why is my robot “hallucinating” movements in RViz even though it’s stationary in real life?
+ 
+Restart the robot while it is placed stationery on the box provided to your workstation, so odometry and IMU data initialise cleanly.
+ 
+## Q8. Why is my robot drifting or not performing Task 1 correctly in real life?
+ 
+Restart the robot while it is placed on top of the box provided so the sensors initialise without bias.
+ 
+## Q9. Why are my robot’s motors misbehaving (e.g. working when turning but not when driving straight or backward, or only one motor working)?
+ 
+The most common cause is that the speed your code is sending exceeds the threshold the motors can process. When commanded values are too high, some motors fail to register them and treat them as outliers, which leads to symptoms like:
+ 
+1. Motors working when turning but not when moving straight or backward
+2. One motor working while the other does not
+ 
+**Fix:** Test using teleop with the speed reduced to 0.26, which is the maximum value the motors accept.
+ 
+## Q10. How do I know whether the problem is the hardware or my code?
+ 
+Run teleop at a speed of 0.26 or below:
+ 
+1. **If the wheels work correctly**, the hardware is fine and the problem is in your code base, which is sending speed values above the motors’ limit. Cap the velocity commands in your code at 0.26.
+2. **If the wheels still misbehave**, the issue is likely not the speed threshold, so to investigate hardware issue, ask for support.
 
 ---
 
