@@ -108,6 +108,9 @@ For this behaviour, your robot should be able to decide if there is a wall on it
 
 🤖 Implement wall-following. You should be able to make this work with your obstacle avoidance code pretty easily, but if it helps you can separate the code out and just work on one part at a time. 
 
+> [!INFO]
+> We expect you to follow straight walls by default. We will be impressed if you can follow closed corners, and even more impressed if you can follow open ones!
+
 # Behaviour 3: random walk 
 If your robot isn't following a wall, and it isn't currently avoiding an obstacle, what should it do? 
 
