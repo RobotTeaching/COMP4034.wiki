@@ -35,7 +35,7 @@ Pull the code skeleton from our GitHub and move it into the right place in your 
 
 🤖 Let's talk code structure:
 1. When writing ROS2 code, you should keep your sensor callbacks to **only** processing the incoming sensor data. The logic of what you do with that sensor data should go elsewhere, e.g. into some kind of control method. For this code, you can start by using the timer callback as the controller. 
-2. **Each behaviour should be its own ROS2 node, in its own package.** Consider this a stretch exercise for this task, and we'll cover this in more detail in the next practical.
+2. **Each behaviour should be its own ROS2 node** 
 
 > [!NOTE]
 > You may want to use the TurtleBot House map for this task, as it has more straight walls for your robot to follow. Launch it using `ros2 launch turtlebot3_gazebo turtlebot3_house.launch.py`
