@@ -60,6 +60,9 @@ Run teleop at a speed of 0.26 or below:
 1. **If the wheels work correctly**, the hardware is fine and the problem is in your code base, which is sending speed values above the motors’ limit. Cap the velocity commands in your code at 0.26.
 2. **If the wheels still misbehave**, the issue is likely not the speed threshold, so to investigate hardware issue, ask for support.
 
+## Q11. The Docker container fails to build or Gazebo window does not show up.
+
+This happens probably because another team is logged in and Docker does not allow multiple builds in parallel. Call a TA to restart the machine.  
 ---
 
 > **Quick escalation guide:** See if the FAQs cover the issue, then ask a TA present, then scan the QR code to report it to the technical team.
