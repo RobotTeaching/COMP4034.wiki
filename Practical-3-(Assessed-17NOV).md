@@ -7,7 +7,7 @@ The goal of this practical is to enhance your P2 behaviours by using visual info
 By the end of this practical, you should be able to:
 1. Use OpenCV for basic image processing to detect ARUCO markers.
 2. Use visual information to modify the behaviour of your robot.
-3. Understand and use ROS2 `image` and `cameraInfo` messages.
+3. Understand and use ROS2 `CompressedImage` and `CameraInfo` messages.
 
 ## Before you begin
 
