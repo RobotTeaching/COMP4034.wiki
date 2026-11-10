@@ -33,17 +33,17 @@ A Maze!
 
 # Preface
 
-The answer to the above question is probably that your robot didn't traverse too well. Luckily for us, the maze is littered with ![Aruco Makers](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html).
+The answer to the above question is probably that your robot didn't traverse too well. Luckily for us, the maze is littered with [Aruco Makers](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html).
 These markers look like QR codes, but they have a different purpose. While QR codes are made to store a good amount of data that can be scanned pretty easily, fiducial markers, such as our arucos are instead focused on 
 **being easy to detect from a range of distances and angles**, meaning while they don't store much data (only a single number up to 1000), they are incredibly useful for localization. 
-Since our arucos are a known size, and we have a calibrated camera (we know the intrinsic camera matrix), we can do something pretty impressive: **estimate the 3D position of the marker**. Since this isn't a computer vision module, we won't focus on the maths of how this is done but you can find more details ![here](https://medium.com/@calle_4729/using-mathematica-to-detect-aruco-markers-197410223f62).
+Since our arucos are a known size, and we have a calibrated camera (we know the intrinsic camera matrix), we can do something pretty impressive: **estimate the 3D position of the marker**. Since this isn't a computer vision module, we won't focus on the maths of how this is done but you can find more details [here](https://medium.com/@calle_4729/using-mathematica-to-detect-aruco-markers-197410223f62).
 
 # Task 1: Handling ROS2 images and using OpenCV to detecting and understand aruco markers.
 
-We can listen to image topics very similarly to any other topic. Start by downloading [!this new node](https://github.com/RobotTeaching/COMP4034/blob/main/image_node.py) and placing it in your workspace.
+We can listen to image topics very similarly to any other topic. Start by downloading [this new node](https://github.com/RobotTeaching/COMP4034/blob/main/image_node.py) and placing it in your workspace.
 **Make sure you add an entry point for it!**
 
-Use `ros2 run` to run the code, and see what it does when you move your robot in front of the aruco markers. Now, use your code P2, or teleoperate the robot (`ros2 run turtlebot3_teleop teleop_keyboard`) to move your robot around the maze. Watch the terminal output.
+Use `ros2 run` to run the code, and see what it does when you move your robot in front of the aruco markers. Now, use your P2 implementation, or teleoperate the robot (`ros2 run turtlebot3_teleop teleop_keyboard`) to move your robot around the maze. Watch the terminal output.
 You should see that the arucos are detected in the image, and some information is placed in the terminal.
 
 ❓ Can you tell what the rotation and transformation values are relative to? 
@@ -59,11 +59,11 @@ You should see that the arucos are detected in the image, and some information i
 <details>
   <summary>Spoiler warning</summary>
   
-  Because these values are all relative to the camera, the axes are different to what we'd expect! You would have noticed that in our position vector, Z is 'forward' rather than 'up' like we've come to be used to. Understanding the different frames of reference, and the transformations between them is an important, yet painful part of robotics. For this practical, **you only need to worry about the distance to the marker (`translation[2]`) and it's value `marker_id`**, so we'll hold off on transforming these vectors to the robots 'canonical' frame of reference. 
+  Because these values are all relative to the camera, the axes are different to what we'd expect! You would have noticed that in our position vector, Z is 'forward' rather than 'up' like we've come to be used to. Understanding the different frames of reference, and the transformations between them is an importantof robotics. For this practical, **you only need to worry about the distance to the marker (`translation[2]`) and it's value `marker_id`**, so we'll hold off on transforming these vectors to the robot's 'canonical' frame of reference. 
 </details>
 
 
-> [!IMPORTANT]
+> [IMPORTANT!]
 > Before the next step, read the code and use the comments to understand it.
 > Don't skip this! You WILL need this knowledge for the final practical!
 
