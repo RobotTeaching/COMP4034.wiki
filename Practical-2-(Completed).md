@@ -161,3 +161,20 @@ You can see what the robot is "seeing" using a tool called RViz, which can be la
 [Tutorial on ROS2 packages](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html)
 
 [Tutorial on launch files](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html)
+
+# Indicative marking rubric:
+> Please note that this is an indicative guide and you may be given more marks for extra functionality or good programming practices. Also note that students are expected to explain their code well and may fail the component if they are unable to explain significant parts of their code or change requested behaviours.
+
+80-100    All three behaviours are very well implemented and integrated. The state machine is robust, including appropriate handling of edge cases. The solution demonstrates excellent performance in simulation and on the physical robot. There is strong evidence of systematic testing and debugging, with functionality or methodology going beyond the expected requirements. Students are able to explain most, but not all parts of their code  [this is a mandatory element for a pass mark].
+
+70-79    All three behaviours are well implemented and integrated through a robust state machine. The solution handles some edge cases and performs reliably in simulation and on the physical robot. Students are able to explain most, but not all parts of their code [this is a mandatory element for a pass mark].
+
+60-69    All three behaviours work functionally and are integrated through a state machine. Overall functionality is good in simulation and on the physical robot, although some aspects may be underdeveloped or lack robustness. The robot may misbehave in edge cases, e.g. won't go in a tight gap, even though it would fit. Students are able to explain most, but not all parts of their code [this is a mandatory element for a pass mark].
+
+50-59:   All three behaviours are implemented, with an attempt to integrate them through a state machine. Some functionality or transitions are flawed, and performance may be inconsistent. A physical robot demonstration may be missing. Students are able to explain most, but not all parts of their code [this is a mandatory element for a pass mark].
+
+40-49:    All three behaviours are present, but they do not interact correctly or the state-machine integration is substantially flawed. The physical robot demonstration is missing or very poor for low 40s, if it exists high 40s. Students are able to explain most, but not all parts of their code [this is a mandatory element for a pass mark].
+
+30-39:    One or more of the three required behaviours are missing or substantially incomplete. The physical robot demonstration is missing. Students are not able to explain significant parts of their code.
+
+0-30:    Very little of the required functionality is demonstrated, the implemented functionality is largely incorrect, or there is insufficient evidence of a working solution.
