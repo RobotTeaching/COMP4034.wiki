@@ -97,3 +97,22 @@ Some clarifications:
  We will be making a mini-maze for you to try your code on the real robot. The main difference between the simulation and real life in this practical is the different topic names, and the lighting that may introduce some noise in your ARUCO detection. This may require:
  1. You should use `ros2 topic list` when the real robot is on to figure out the topic names for the real robot.
  2. You may need to investigate some CV2 image processing to improve the ARUCO detection (such as greyscaling).
+
+## Indicative marking scheme: 
+
+> [!NOTE]
+> Please note that this is an indicative guide and you may be given more marks for extra functionality or good programming practices. Also note that students are expected to explain their code well and may fail the component if they are unable to explain significant parts of their code or change requested behaviours.
+
+
+80-100: All marker-related functionality is very well implemented and integrated with the P2 behaviours. The robot traverses the maze reliably in simulation and on the physical robot. Marker detection and responses are robust, including under less favourable conditions and handling edge cases, such as if a marker's instruction doesn't make immediate sense. There is strong evidence of systematic testing and debugging with different marker IDs, approach distances and navigation scenarios, and the solution goes beyond the expected requirements. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
+
+70-79: All required functionality is well implemented. The robot correctly detects markers, interprets their instructions and integrates these with the P2 behaviours. Maze traversal is reliable in simulation and on the physical robot, and handles some edge cases with only minor issues. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
+
+60-69: The core functionality works: the robot detects markers, interprets their instructions and combines these with P2 behaviours to navigate the maze. However, some aspects lack robustness. For example, it may occasionally respond incorrectly to a marker, execute a turn at an inappropriate distance, or struggle in certain navigation scenarios. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
+
+50-59: The main functionality has been attempted, but there are noticeable flaws in how marker detection, marker instructions and P2 behaviours are integrated. For example, some marker commands may not be implemented correctly, transitions between behaviours may fail, or the robot may rely on incomplete logic to navigate the maze. Performance is inconsistent. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
+
+40-49: Some marker detection or navigation functionality is present, but significant parts of the task are incomplete or do not work correctly. The robot struggles to respond appropriately to marker instructions or to combine them with the P2 behaviours. The physical robot demonstration may be missing or very poor. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
+
+30-39: Only limited functionality is demonstrated. Marker detection or the use of marker information for navigation is substantially incomplete. The robot is unable to traverse the maze successfully. Students struggle to explain significant parts of their implementation. 
+0-29: Very little of the required functionality is demonstrated, the implemented functionality is largely incorrect, or there is insufficient evidence of a working solution.
