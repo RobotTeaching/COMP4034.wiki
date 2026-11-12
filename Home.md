@@ -20,8 +20,8 @@ We have also created an interactive guide to help you follow the lecture materia
 | -----------     | --------- | ------        | ------
 | P0 (Intro)      | 6 OCT     | N/A           | 0% 
 | P1 (Twist)      | 7 OCT     | 20 OCT        | 10%
-| P2 (Behaviours) | 20 OCT    | 3 NOV         | 20%
-| P3 (Perception) | 3 NOV     | 17 NOV        | 20%
+| P2 (Behaviours) | 20 OCT    | 3 NOV         | 15%
+| P3 (Perception) | 3 NOV     | 17 NOV        | 25%
 
 > [!NOTE]
 > Check Moodle for more details on assessment.
