@@ -40,7 +40,9 @@ Follow lab safety procedures at all times. Students who do not may be asked to l
 
 > [!CAUTION]
 > ## Generative AI policy
-> You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offense. **During assessments we expect you to explain all code you submit. Failure to do so may result with a zero mark**. 
+> You may use generative AI tools to help debug specific issues in your implementation, for example, to understand error messages or troubleshoot a particular piece of code.
+> However, you must not use AI tools to generate substantial parts of your implementation and submit them as your own work. You are responsible for the code you submit and must ensure that you understand how it works.
+> **All assessments in this module include an individual viva, during which you will be expected to explain and demonstrate your submitted code. If you are unable to demonstrate sufficient understanding of your implementation, this will be reflected in your assessment mark and may result in a mark of zero, in accordance with the University's academic integrity procedures.**
 
 ## Using ROS in the labs (Docker quick-start guide)
 The lab machines in B85 use a Docker image to run ROS2 Humble on Ubuntu 22.04. To get the Docker image working, you need to do the following:
