@@ -226,14 +226,23 @@ In your `nav_node.py`, implement an action client for the `NavigateToPose` actio
     from nav2_msgs.action import NavigateToPose
 ```
 
-This action client will be connected to the `/navigate_to_pose` action:
+Then create an action client connected to the /navigate_to_pose action:
 
 ```python
     self._action_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')
 
 ```
 
-Your `nav_node` should look like the action client found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), but calling the [`/navigate_to_pose`](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) action, with the action type `NavigateToPose`. You'll have to set `NavigateToPose.goal()` to the right thing. For now, use one of your chosen waypoints as the x,y of the goal (you can also set the `orientation` of the goal if you want the robot to face a particular way, but careful, this is a quarternion)
+Your implementation should follow the general structure of the [ROS2 Python](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) action client tutorial, but use the Nav2 [NavigateToPose](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) action type.
+
+You will need to:
+
+1. Wait until the /navigate_to_pose action server is available.
+1. Create a NavigateToPose.Goal() message.
+1. Populate the target pose using one of your selected waypoints: `x`,`y` of the goal (you can also set the `orientation` of the goal if you want the robot to face a particular way, but careful, this is a quarternion)
+1. Send the goal to the action server.
+1. Handle the response and determine whether the navigation goal succeeded.
+
 
 > [!IMPORTANT]
 > - **You only need to implement the action client!** The action server runs with the `ros2 launch turtlebot3_navigation2...` command.
