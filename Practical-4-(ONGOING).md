@@ -51,7 +51,7 @@ You are encouraged to experiment with different approaches, justify your design 
  
 This practical uses an updated version of the comp4034_worlds package introduced in the previous practical.
 
-1. Download [this package](e) and extract into `ros2_ws/src`
+1. Download [the package](https://github.com/RobotTeaching/COMP4034/blob/main/comp4034_worlds.zip) and extract into `ros2_ws/src`
 1. **Replace your existing comp4034_worlds package with the updated version.** Make sure you do not end up with two copies of the package in your workspace.
 1. Build your workspace and source the setup file:
    `cd ~/ros2_ws`
