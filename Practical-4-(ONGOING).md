@@ -250,8 +250,14 @@ You will need to:
 > Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
 
-
 When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the rviz map is running), the robot should head to that point all by itself! It's likely you'll need to occasionally re-run the `ros2 launch turtlebot3_navigation2...` command. 
+
+### Putting things together
+
+With the `nav_node` working, you can now start your treasure hunt implementation. As a starting point, use the transformed coordinates from the detected aruco markers as coordinate goals for the `nav_node`, enabling your robot to move to arucos it can see automatically.
+
+> [!NOTE]
+> This practical is open ended, meaning you can combine what you have learnt in this module in any way to solve the problem. However, this can also make it challenging to get started. **If you need a hint, or some help understanding how to solve a problem, the TAs are happy to help!**
 
 ## References
 [Working with Markers](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) **NOTE**: This guide uses C++, but general structure of sending a `Marker` message to a topic of your choosing, then selecting that topic in rviz2 to display. If you have difficulties with this, let us help you!
