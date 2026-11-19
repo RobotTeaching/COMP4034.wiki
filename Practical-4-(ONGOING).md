@@ -58,7 +58,7 @@ This practical uses an updated version of the comp4034_worlds package introduced
    `colcon build`
    `source install/setup.bash`
 1. Launch the P4 simulation:
-`ros2 launch comp4034_worlds turtlebot_P4_A.launch.py`.
+`ros2 launch comp4034_worlds turtlebot3_P4_A.launch.py`.
 
 You should now see the simulated environment shown below.
 
