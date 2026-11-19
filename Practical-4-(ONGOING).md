@@ -1,0 +1,256 @@
+> ![CAUTION]
+> **Generative AI policy**: You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
+
+# Treasure Hunt!
+In this practical, you will develop an autonomous mobile robot system capable of exploring an environment, detecting designated objects (treasures) and navigating towards them. Your robot must identify these treasures, estimate their locations, move close to them and report their locations on a map.
+
+The challenge is to develop a system that can complete this task reliably and efficiently, while avoiding collisions with obstacles in the environment.
+
+You will work with a TurtleBot3 in simulation, integrating the perception, coordinate transformation, navigation and exploration techniques introduced throughout the module. You will have a maximum running time of **5 minutes** to demonstrate your solution.
+
+> [!IMPORTANT]
+> **The final evaluation will use an unseen configuration of the environment.** The overall layout and map will remain unchanged, but the positions of the treasures and additional obstacles may vary. Your solution must therefore be able to detect and respond to objects at previously unseen locations, rather than relying on pre-programmed positions or a fixed sequence of movements.
+> 
+> **There is an individual report associated with this practical.** You must independently document your own design decisions, implementation work, testing, observations and evaluation. Keep your own notes and collect your own experimental evidence throughout the practical. Any screenshots, figures, diagrams or other material included in your report must be prepared individually. Do not collect or share report data, screenshots or generated figures with your teammates, or produce report material collaboratively. Your report must reflect your own work and understanding. Failure to follow this requirement may result in a penalty.
+
+## Learning objectives
+
+By completing this practical, you should be able to: 
+- Combine perception and navigation to detect, localise and approach objects.
+- Use ROS2 and Nav2 to plan and execute autonomous navigation goals.
+- Develop an exploration strategy for searching an environment efficiently.
+- Evaluate the performance and limitations of an integrated autonomous robotic system.
+
+## Goals
+
+
+Your robot must autonomously explore the environment and locate as many treasures as possible within the allocated time. Treasures are represented by *ARUCO markers with ID 10*.
+
+ARUCO markers placed throughout the environment also provide information that can help your robot explore and navigate more efficiently. You should consider how to use the information obtained from these markers as part of your exploration strategy.
+
+
+For each treasure, your system should:
+- Detect the treasures using associated ARUCO markers (ID 10) using the robot's camera.
+- Transform the detected position into an appropriate reference frame using TF2.
+- Navigate towards the treasure and stop at a safe distance of 0.5m from it.
+- Report its estimated location using a visual marker in RViz2. (See References at the end of page  to learn about Markers)
+- Keep track of discovered treasures to avoid repeatedly approaching or reporting the same treasure.
+  
+Your robot should also:
+- Navigate without colliding with walls or other obstacles.
+- Explore the environment rather than relying on a fixed sequence of movements.
+
+## Developing your solution
+There is no single prescribed approach to solving the treasure hunt. You should design and implement a system that integrates perception, exploration and autonomous navigation.
+
+A basic working solution is a starting point, not the expected standard for a strong submission. Higher-quality solutions should demonstrate robust integration of the different components, effective exploration and navigation strategies, and reliable performance under the unseen evaluation conditions.
+
+You are encouraged to experiment with different approaches, justify your design decisions and evaluate the strengths and limitations of your implementation.
+
+# Setting up your environment
+ 
+This practical uses an updated version of the comp4034_worlds package introduced in the previous practical.
+
+1. Download [this package](e) and extract into `ros2_ws/src`
+1. **Replace your existing comp4034_worlds package with the updated version.** Make sure you do not end up with two copies of the package in your workspace.
+1. Build your workspace and source the setup file:
+   `cd ~/ros2_ws`
+   `colcon build`
+   `source install/setup.bash`
+1. Launch the P4 simulation:
+`ros2 launch comp4034_worlds turtlebot_P4_A.launch.py`.
+
+You should now see the simulated environment shown below.
+
+![p4_maze](https://github.com/RobotTeaching/COMP4034/blob/main/p4_world.png)
+
+# Task 1: Detecting and localising treasures using ARUCO markers and TF2
+The first step in the treasure hunt is to detect the treasures and estimate their positions in the environment.
+
+The robot's camera detects ARUCO markers and provides their estimated poses relative to the camera coordinate frame. However, these coordinates are not directly suitable for navigation. To navigate towards a detected treasure, we need to express its position relative to an appropriate robot or world coordinate frame.
+
+In this task, you will use `tf2` to transform detected marker poses between coordinate frames.
+
+> [!IMPORTANT]
+> **Please don't skip reading this bit even if you think you have done this part for Practical 3 to make sure your version works as we expect!**
+
+## Understanding coordinate transformations
+
+In the previous practical, you worked with the translation and rotation estimates (`rvec, tvec`) returned bny ARUCO detection. These describe the markers pose relative to the camera's frame of reference, which isn't particularly useful if we want to know the markers (x,y) coordinates relative to the base of the robot. 
+
+TF2 provides the transformations between the different coordinate frames associated with the robot. In this practical, you will use it to transform a marker pose from `camera_rgb_optical_frame` into `base_link`. This is a necessary step to 'collect' the Treasures located at these specific coordinates. 
+
+[`image_node.py`](https://github.com/RobotTeaching/COMP4034/blob/main/image_node.py) is now updated to implement this transformation. Examine the changes and understand how the transformation is obtained and applied before incorporating the functionality into your own implementation. You may be asked about these changes in your demo.
+
+First, we have our required imports:
+```python
+from tf2_ros import TransformListener, Buffer, TransformException
+from tf2_geometry_msgs import do_transform_pose, PoseStamped
+from scipy.spatial.transform import Rotation
+```
+
+Then, in the node's `__init__()` method, we initialise a `tf2` buffer and a listener. We also specify the source (reference) and and target coordinate frames. The reference frame is the camera frame in which the marker is initially detected. The target frame is the robot's base frame, relative to which we want to express the marker position: 
+
+
+```python
+...
+class ImageSubscriber(Node):
+    
+    def __init__(self):
+        super().__init__('image_subscriber')
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self)
+        self.reference_frame = 'camera_rgb_optical_frame' # We need to transform from the camera..
+        self.target_frame = 'base_link'      # to the base of the robot!
+
+        ...
+```
+
+> [!CAUTION]
+> Be careful when selecting coordinate frames. `camera_rgb_optical_frame` and `camera_link` use different axis conventions. Make sure you understand which frame your camera measurements refer to.
+
+
+## Looking up and applying the transformation
+
+In the node's callback, we can request the transformation between the two frames:
+
+Now, in the `timer_callback()`, we have added some extra logic. The following code fragment queries if the transform we want is available. In this implementation we are running this every time the timer calls back, but we could also just save `cam_to_base` once.
+
+```python
+        ...
+        try:
+            #Find the transform that ROS2 provides (base from cam)
+            cam_to_base = self.tf_buffer.lookup_transform(self.target_frame,
+                                                          self.reference_frame,
+                                                          rclpy.time.Time())
+        except TransformException as ex:
+            self.get_logger().info(f'Failed to get transform between {target_frame} and {reference_frame}: {ex}')
+            return
+        ...
+```
+
+Once the transformation is available, we can apply it to the detected marker pose. The `do_transform_pose()` function expects a pose with an associated reference frame. Therefore, we first construct a PoseStamped message using the translation and rotation returned by the ARUCO detector. The provided implementation converts the rotation vector into a quaternion and applies the transformation:
+
+
+
+```python
+                ...                
+                marker_in_robot_frame = do_transform_pose(mpose.pose, cam_to_base)
+                marker_coords = marker_in_robot_frame.position
+                
+                x,y,z = marker_coords.x, marker_coords.y, marker_coords.z
+```
+
+The resulting coordinates describe the marker's position relative to the robot's base frame.
+
+> [!IMPORTANT]
+> There may be a few things you don't understand in the code, so feel free to ask us questions if you struggle to incorporate it into your implementation.
+
+## Testing your implementation
+Run the updated image-processing node with the simulated robot positioned in front of an ARUCO marker.
+
+Verify that:
+- The marker is detected correctly.
+- The estimated coordinates are expressed relative to the robot's base frame.
+- The coordinates change consistently as the robot moves relative to the marker.
+
+You will use this information to estimate treasure locations and determine navigation goals in the subsequent tasks.
+
+> [!NOTE]
+> The code provided is intended as a starting point. You should understand how the transformation works and adapt the implementation as necessary for your own system.
+
+# Task 2: Autonomous navigation using Nav2
+Detecting a treasure is only part of the challenge. Your robot must also be able to navigate autonomously towards a target location while avoiding obstacles.
+
+In previous practicals, you controlled the robot by publishing velocity commands to `/cmd_vel`. This required you to implement movement behaviours and obstacle avoidance yourself.In this practical, you will use the ROS2 navigation stack [Nav2](https://docs.nav2.org/rolling/) to plan and execute navigation goals. Nav2 provides functionality for localisation, path planning, obstacle avoidance and robot control. 
+
+A map of the environment is provided, so you do not need to implement a mapping algorithm for this practical *(say "Thank you Adrian")*. Instead, you will use the supplied map to localise the robot and navigate within the environment.
+
+## Using the provided map
+
+The  updated `comp4034_worlds` package includes a `maps` directory containing two files: 
+- `p4_A_map.pgm`: the occupancy grid map
+- `p4_A_map.yaml`: the map metadata, including its resolution and origin
+
+The map is used by Nav2 to plan paths through the environment.
+
+## Exploring Nav2 manually using RViz2
+
+Before controlling Nav2 programmatically, familiarise yourself with its navigation functionality using RViz2.
+
+1. Launch the `p4_A` world simulation as described above.
+2. Open a new terminal, source your workspace and launch Nav2 with the supplied map:
+   `ros2 launch turtlebot3_navigation2 navigation2.launch.py use_sim_time:=True map:=src/comp4034_worlds/maps/p4_A_map.yaml`.
+3. You should see the map open in `RViz2`
+4. Untick the `TF` checkbox, as it can get in the way. Then press the `Add` button, and look for the `RobotModel` display type. Once you've added it, find it in the left window, open up the dropdown, and set the Description Topic to `/robot_description`, you should now see your robot in the RViz2 window.
+5. In `RViz2`, initialise the robot's pose by pressing the **2D Pose Estimate** button. Click and drag on the map to indicate the robot's estimated position and orientation. This provides Nav2 with an initial estimate of the robot's location, i.e. localises it. Once you've done this, you should see some colour. **You may need to do this multiple times to get a good estimate**
+6. Once the robot is localised, use the **Nav2 Goal** tool to select a target location on the map.
+7. Observe how Nav2 plans a path and controls the robot to reach the selected goal.
+
+Experiment with different goal locations and observe how the robot responds to obstacles and changes in its surroundings.
+
+> [!NOTE]
+> Initialising the robot's pose in RViz2 is permitted for this practical. However, the navigation goals used by your final implementation must be generated by your own code.
+
+Before moving on, in your rviz window (which should still have your map) click the `Publish Point` tool, and move your cursor over 5 different locations. Make a note of the `(x, y, z)` points that you can see in the bottom left of the screen. You'll need these later, so keep them safe in a comment or similar.
+
+## Sending navigation goals from Python
+
+Your treasure-hunt implementation must be able to send navigation goals programmatically. This will allow your perception system to identify a treasure and request that Nav2 navigates towards it.
+
+So far you have seen the use of ROS2 topics, but to use NAV2 we will use the `NavigateToPose` action provided by Nav2. The main difference between a topic and an action is that when an action is *called* by an action *client*, an action *server* will begin to run some action code (in our case navigating to a given point) while providing consistent feedback. This feedback will allow your implementation to know if the robot made it to the requested point, if there was no path, or if it ran out of time.
+
+### Creating a navigation package
+
+For this practical you will create your own ROS 2 Python package rather than using skeleton code from the GitHub repository. You may choose to structure your code into two packages (one for navigation, one for vision) and link them using a launch file. 
+
+In a terminal, navigate to your workspace's source directory in vscode, after you've started Docker:
+
+`cd ~/ros2_ws/src`
+
+To create a new python package with a node `nav_node`:
+
+`ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name nav_node nav_package` 
+
+You might need to reload your VSC window for the folder to show up.
+
+Examine the generated package structure. You will need to configure the package dependencies and entry points in package.xml and setup.py. We explained how to do this in P2, but you can also use this [ROS 2 tutorial on creating a Python package](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html) to help you understand these files.
+
+### Implementing a Nav2 action client
+
+Nav2 exposes navigation functionality through ROS2 actions. An action client sends a goal to the navigation server and can receive feedback while the robot is moving, as well as a result when the goal is completed.
+
+In your `nav_node.py`, implement an action client for the `NavigateToPose` action to follow some waypoints. 
+
+```python
+    from nav2_msgs.action import NavigateToPose
+```
+
+This action client will be connected to the `/navigate_to_pose` action:
+
+```python
+    self._action_client = ActionClient(self, NavigateToPose, '/navigate_to_pose')
+
+```
+
+Your `nav_node` should look like the action client found [here](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)), but calling the [`/navigate_to_pose`](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html) action, with the action type `NavigateToPose`. You'll have to set `NavigateToPose.goal()` to the right thing. For now, use one of your chosen waypoints as the x,y of the goal (you can also set the `orientation` of the goal if you want the robot to face a particular way, but careful, this is a quarternion)
+
+> [!IMPORTANT]
+> - **You only need to implement the action client!** The action server runs with the `ros2 launch turtlebot3_navigation2...` command.
+> - The `header` of `NavigateToPose` is important! You must provide the `header.stamp` (current ROS2 time) and `header.frame_id` (Take a look at the top of your rviz2 `Global Options > Fixed Frame`, this should be your frame)
+> Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
+
+
+
+When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the rviz map is running), the robot should head to that point all by itself! It's likely you'll need to occasionally re-run the `ros2 launch turtlebot3_navigation2...` command. 
+
+## References
+[Working with Markers](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) **NOTE**: This guide uses C++, but general structure of sending a `Marker` message to a topic of your choosing, then selecting that topic in rviz2 to display. If you have difficulties with this, let us help you!
+
+[Creating a Python package](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html)
+
+[Creating an Action](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html)
+
+[Writing an Action Server Client](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html)
+
+[Navigate to Pose](https://docs.ros.org/en/humble/p/nav2_msgs/action/NavigateToPose.html)
