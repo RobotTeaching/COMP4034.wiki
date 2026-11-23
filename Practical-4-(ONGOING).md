@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+Please note that there is a new Docker image, which resolves errors that shuts down RViz2 upon receiving a Nav2 goal. Please make sure you pull it again. If you already have the previous image locally, you will need to delete it first before pulling the updated version.
+
+
 > [!CAUTION]
 > **Generative AI policy**: You should not copy and paste large chunks of code from any AI tool, as this constitutes false authorship and is an academic offence. You must be able to explain all code you submit. Failure to do so may result with a zero mark. 
 
@@ -11,8 +15,11 @@ You will work with a TurtleBot3 in simulation, integrating the perception, coord
 > [!IMPORTANT]
 > **The final evaluation will use an unseen configuration of the environment.** The overall layout and map will remain unchanged, but the positions of the treasures and additional obstacles may vary. Your solution must therefore be able to detect and respond to objects at previously unseen locations, rather than relying on pre-programmed positions or a fixed sequence of movements.
 > 
-> **There is an individual report associated with this practical.** You must independently document your own design decisions, implementation work, testing, observations and evaluation. Keep your own notes and collect your own experimental evidence throughout the practical. Any screenshots, figures, diagrams or other material included in your report must be prepared individually. Do not collect or share report data, screenshots or generated figures with your teammates, or produce report material collaboratively. Your report must reflect your own work and understanding. Failure to follow this requirement may result in a penalty.
-
+> **There is an individual report associated with this practical.** This practical involves collaborative development, which means you are expected to work together on the implementation, including developing, debugging, testing and improving your system. However, your report must be independently prepared and reflect your own work and understanding. You should independently document and explain the overall system, its design decisions and logic, as well as your individual contribution. Any flowcharts, diagrams, figures or other materials included in your report must be your own work and should not be shared with group members. Failure to follow this requirement may result in a penalty.
+>
+> You must also **conduct your systematic evaluation independently**. While testing and discussing the system together during development is encouraged, the benchmarking presented in your individual report must be your own. This includes independently designing your test scenarios, conducting experiments, collecting and recording data, capturing evidence, and analysing the results. Do not share your exact individual benchmark scenarios, evaluation data, results, screenshots or analysis with your partner for inclusion in their report.
+>
+> Further details about the report requirements are available on Moodle.
 ## Learning objectives
 
 By completing this practical, you should be able to: 
