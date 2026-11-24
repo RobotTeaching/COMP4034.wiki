@@ -276,6 +276,7 @@ You will need to:
 > - The `header` of `NavigateToPose` is important! You must provide the `header.stamp` (current ROS2 time) and `header.frame_id` (Take a look at the top of your rviz2 `Global Options > Fixed Frame`, this should be your frame)
 > Take a look at [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Creating-an-Action.html) and [this](https://docs.ros.org/en/humble/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html) in the documentation to understand actions. 
 
+[Nav2 API documentation](https://api.nav2.org/actions/humble/index.html#navigation)
 
 When you are done, you should be able to run `ros2 run nav_package nav_node`, and (as long as the RViz2 map is running), the robot should head to that point all by itself! It's likely you'll need to occasionally re-run the `ros2 launch turtlebot3_navigation2...` command. 
 
