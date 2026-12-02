@@ -14,17 +14,7 @@ We have also created an interactive guide to help you follow the lecture materia
 **The Practicals:**
 
 >[!WARNING]
-> Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. **Practicals will be assessed during the Tuesday lab session (on the deadline day)**. The last Practical will also involve a written report. Below you will find a table with more details:
-
-| Practical       | Released  | Due by (12pm) | Weight 
-| -----------     | --------- | ------        | ------
-| P0 (Intro)      | 6 OCT     | N/A           | 0% 
-| P1 (Twist)      | 7 OCT     | 20 OCT        | 10%
-| P2 (Behaviours) | 20 OCT    | 3 NOV         | 15%
-| P3 (Perception) | 3 NOV     | 17 NOV        | 25%
-
-> [!NOTE]
-> Check Moodle for more details on assessment.
+> Throughout the module, there will be 5 Practicals we will expect you to complete, increasing in complexity and importance. Check Moodle for more details on assessment.
 
 ## IMPORTANT: Lab safety
 Follow lab safety procedures at all times. Students who do not may be asked to leave the lab, which could affect their grade. If you have any questions about safety, ask a lab demonstrator. The key points are:
