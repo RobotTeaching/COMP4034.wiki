@@ -287,6 +287,90 @@ With the `nav_node` working, you can now start your treasure hunt implementation
 > [!NOTE]
 > This practical is open ended, meaning you can combine what you have learnt in this module in any way to solve the problem. However, this can also make it challenging to get started. **If you need a hint, or some help understanding how to solve a problem, the TAs are happy to help!**
 
+
+## Indicative marking scheme: 
+
+> [!NOTE]
+> Please note that this is an indicative guide and you may be given more marks for extra functionality or good programming practices. Also note that students are expected to explain their code well and may fail the component if they are unable to explain significant parts of their code or change requested behaviours.
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:////Users/ayse/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip.htm">
+<link rel=File-List
+href="file:////Users/ayse/Library/Group%20Containers/UBF8T346G9.Office/TemporaryItems/msohtmlclip/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding:0px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{vertical-align:top;
+	border:.5pt solid #BFBFBF;
+	white-space:normal;}
+.xl66
+	{font-weight:700;
+	text-align:center;
+	vertical-align:top;
+	border:.5pt solid #BFBFBF;
+	white-space:normal;}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+80-100 The full   pipeline is very well implemented and integrated. The robot finds most/all of the   treasures on the unseen layout with no collisions. Robust under less favourable conditions: handles Nav2 failures, partial views and edge cases and performs intelligently when several markers in view. Exploration is efficient and makes use of the information from the other ArUco markers. Strong evidence of systematic testing across different layouts; the solution goes beyond the brief. Students can explain most, if not all, parts of their   code.
+
+70-79 All required functionality is well implemented and integrated. The robot finds most of the treasures, and performs reliably on the unseen layout, stops   at the right distance, reports accurate markers and doesn't duplicate. There is a good exploration strategy. Handles some edge cases with only minor issues. Students can explain most, if not all, parts of their code.
+
+60-69 Every stage of the pipeline works: the robot detects, localises, approaches, stops at about 0.5 m and correctly reports treasures. Weaknesses are in robustness rather than function: e.g. marker positions somewhat off, inconsistent stop distance, an occasional failed goal it doesn't recover from, or a minor collision
+
+50-59 All stages are attempted, but at least one doesn't work properly, so the chain often breaks: e.g. markers in the wrong frame, goals repeatedly fail, treasures re-reported, or the robot gets stuck with no recovery attempt. Treasures are found only occasionally and performance is inconsistent.
+
+40-49 Some detection or navigation works, but significant parts are incomplete: e.g. follows waypoints and detects treasures but can't navigate correctly to them. Finds 0–2 treasures; low 40s if nothing is found, high 40s if one or two are. Students can explain most, if not all, parts of their code [this is a   mandatory element of marking].
+
+30-39  Only limited functionality is shown. Detection, localisation or navigation is substantially incomplete and the robot does not complete any part of the treasure hunt reliably. Students struggle to explain significant parts of their implementation.
+
+0-29  Very little of the required functionality is shown, the implementation is largely incorrect, there is not enough evidence of a working solution, or the solution relies on hardcoded treasure locations.
+
+
 ## References
 [Working with Markers](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) **NOTE**: This guide uses C++, but general structure of sending a `Marker` message to a topic of your choosing, then selecting that topic in rviz2 to display. If you have difficulties with this, let us help you!
 
