@@ -289,19 +289,44 @@ With the `nav_node` working, you can now start your treasure hunt implementation
 
 
 ## Indicative marking scheme: 
+Practical 4 has team and individual elements:
+
+**Group (same mark for everyone in the group):** the treasure-hunt demo on an unseen layout, and the quality of your group's code.
+
+**Individual:** your viva (how clearly you present, how well you can explain your code, and how you evaluated your part) and your written report. 
 
 > [!NOTE]
-> Please note that this is an indicative guide and you may be given more marks for extra functionality or good programming practices. Also note that students are expected to explain their code well and may fail the component if they are unable to explain significant parts of their code or change requested behaviours.
+> Please note that this is an indicative guide and you may be given more marks for extra functionality or good programming practices. You must be able to explain your own code: if you can't explain significant parts of it, or can't change a requested behaviour, you may fail the component. Hardcoding treasure locations is not allowed, but hardcoded waypoints for exploring are fine.
+
+### Group: demo and functionality
 
 | Mark range | Description |
 | -----------| ------------|
 |80-100| The full   pipeline is very well implemented and integrated. The robot finds most/all of the   treasures on the unseen layout with no collisions. Robust under less favourable conditions: handles Nav2 failures, partial views and edge cases and performs intelligently when several markers in view. Exploration is efficient and makes use of the information from the other ArUco markers. Strong evidence of systematic testing across different layouts; the solution goes beyond the brief. Students can explain most, if not all, parts of their   code. |
 | 70-79 | All required functionality is well implemented and integrated. The robot finds most of the treasures, and performs reliably on the unseen layout, stops   at the right distance, reports accurate markers and doesn't duplicate. There is a good exploration strategy. Handles some edge cases with only minor issues. Students can explain most, if not all, parts of their code. |
 | 60-69 | Every stage of the pipeline works: the robot detects, localises, approaches, stops at about 0.5 m and correctly reports treasures. Weaknesses are in robustness rather than function: e.g. marker positions somewhat off, inconsistent stop distance, an occasional failed goal it doesn't recover from, or a minor collision. |
-| 50-59 | All stages are attempted, but at least one doesn't work properly, so the chain often breaks: e.g. markers in the wrong frame, goals repeatedly fail, treasures re-reported, or the robot gets stuck with no recovery attempt. Treasures are found only occasionally and performance is inconsistent. |
-| 40-49 | Some detection or navigation works, but significant parts are incomplete: e.g. follows waypoints and detects treasures but can't navigate correctly to them. Finds 0–2 treasures; low 40s if nothing is found, high 40s if one or two are. Students can explain most, if not all, parts of their code [this is a   mandatory element of marking]. |
+| 50-59 | All stages are attempted, but at least one doesn't work properly, so the chain often breaks: e.g. markers in the wrong frame, goals repeatedly fail, treasures re-reported, or the robot gets stuck with no recovery attempt. Treasures are found only occasionally and performance is inconsistent. Students can explain most, if not all, parts of their code. |
+| 40-49 | Some detection or navigation works, but significant parts are incomplete: e.g. follows waypoints and detects treasures but can't navigate correctly to them. Finds 0–2 treasures; low 40s if nothing is found, high 40s if one or two are. Students can explain most, if not all, parts of their code [this is a   mandatory element of a pass mark]. |
 | 30-39 | Only limited functionality is shown. Detection, localisation or navigation is substantially incomplete and the robot does not complete any part of the treasure hunt reliably. Students struggle to explain significant parts of their implementation. |
 | 0-29 | Very little of the required functionality is shown, the implementation is largely incorrect, there is not enough evidence of a working solution, or the solution relies on hardcoded treasure locations. |
+
+In your code, we also look for clear structure, meaningful names, sensible use of ROS 2 packages and launch files, parameters instead of magic numbers, and useful comments. Code quality is marked separately from whether the robot works.
+
+### Individual viva
+
+| Mark range | Description |
+| -----------| ------------|
+|80-100| You present the system design and your own contribution exceptionally well and confidently. You can explain all of your own code and how it fits into the whole pipeline, and you can change a requested behaviour on the spot. You describe a systematic evaluation of your part with measured results, understand its limitations and suggest sensible improvements.|
+| 70-79 | Your presentation is clear and well organised. You explain your own code and the overall system well, with only minor gaps. Your evaluation is comprehensive and you discuss the results well. |
+| 60-69 | Your presentation is good, with some lapses in clarity. You can explain most of your own code and have a reasonable picture of the whole system. Your evaluation is partly systematic, but some testing is ad hoc or the results are not discussed clearly. |
+| 50-59 | Your presentation is understandable but lacks clarity or organisation. You can explain your own part at a basic level but are unsure how it connects to the rest of the system. Your evaluation is mostly ad hoc. |
+| 40-49 | Your presentation is weak, and you can only explain parts of your own code. There is little evidence of evaluation. |
+| 30-39 | You struggle to explain significant parts of your own code, or your contribution is unclear. There is no meaningful evaluation. |
+| 0-29 | You cannot explain your code or your contribution, or you did not take part in the viva. |
+
+### Individual written report
+
+Your report is marked separately against the report criteria (methodology, evaluation and reflections). It must be your own work: screenshots, figures and data must be collected and prepared individually, not shared with your teammates.
 
 
 ## References
