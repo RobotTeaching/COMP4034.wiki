@@ -190,6 +190,9 @@ The  updated `comp4034_worlds` package includes a `maps` directory containing tw
 
 The map is used by Nav2 to plan paths through the environment.
 
+> [!IMPORTANT]
+> We noticed a small gap in the original maps that made Nav2 compute infeasible paths. Please download the new map files here ([pgm](https://github.com/RobotTeaching/COMP4034/blob/main/maps/p4_A_map.pgm) and [yaml](https://github.com/RobotTeaching/COMP4034/blob/main/maps/p4_A_map.yaml)) and replace them with the old files in your comp4034_worlds/maps directory.
+
 ## Sorting out the params 
 
 > [!CAUTION]
