@@ -115,4 +115,5 @@ Some clarifications:
 40-49: Some marker detection or navigation functionality is present, but significant parts of the task are incomplete or do not work correctly. The robot struggles to respond appropriately to marker instructions or to combine them with the P2 behaviours. The physical robot demonstration may be missing or very poor. Students are able to explain most, if not all parts of their code [this is a mandatory element for a pass mark].
 
 30-39: Only limited functionality is demonstrated. Marker detection or the use of marker information for navigation is substantially incomplete. The robot is unable to traverse the maze successfully. Students struggle to explain significant parts of their implementation. 
+
 0-29: Very little of the required functionality is demonstrated, the implemented functionality is largely incorrect, or there is insufficient evidence of a working solution.
