@@ -198,9 +198,9 @@ The map is used by Nav2 to plan paths through the environment.
 > [!CAUTION]
 > This section was newly added on NOV19 at 17:00. 
 
-By default, the NAV2 parameters on the robots are too safe! This causes the robots to often get stuck or think they’ve crashed when they’re perfectly fine. To avoid this, we’ve provided some updated [SLAM parameters](https://github.com/RobotTeaching/COMP4034/blob/main/waffle.yaml).
+By default, the NAV2 parameters on the robots are too safe! This causes the robots to often get stuck or think they’ve crashed when they’re perfectly fine. To avoid this, we’ve provided some updated costmap parameters.
 
-Download this file (waffle.yaml) and place it in: `COMP3043/src/turtlebot3/turtlebot3_navigation2/param/humble`
+Download the [waffle.yaml](https://github.com/RobotTeaching/COMP4034/blob/main/waffle.yaml) file and place it in: `COMP3043/src/turtlebot3/turtlebot3_navigation2/param/humble`
 **There will already be a file of the same name there, make sure it’s replaced!**
 Then, as is usual, run colcon build && source install/setup.bash
 
