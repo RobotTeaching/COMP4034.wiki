@@ -331,6 +331,18 @@ In your code, we also look for clear structure, meaningful names, sensible use o
 
 Your report is marked separately against the report criteria (methodology, evaluation and reflections). It must be your own work: screenshots, figures and data must be collected and prepared individually, not shared with your teammates.
 
+## Robot demo
+
+Groups will compete for the best overall performance, assessed based on the following criteria:
+
+1. Object detection performance: Number of treasures successfully found within 5 minutes.
+1. Safety: Number and severity of collisions and near-collisions.
+1. Movement smoothness: Quality and smoothness of the robot's movements, assessed subjectively.
+
+The highest-performing group will receive 10 bonus marks, with bonus marks decreasing for lower-ranked groups. The bonus marks will be distributed proportionally according to the number of participating groups. To qualify for bonus marks, the robot must demonstrate at least an acceptable level of performance. Non-functional robots or robots demonstrating poor performance will receive zero bonus marks.
+
+The final rankings and corresponding bonus marks will be communicated after the trials. 
+
 
 ## References
 [Working with Markers](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html) **NOTE**: This guide uses C++, but general structure of sending a `Marker` message to a topic of your choosing, then selecting that topic in rviz2 to display. If you have difficulties with this, let us help you!
